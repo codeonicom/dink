@@ -1,0 +1,66 @@
+# Dink
+
+A pickleball scorekeeper for your phone. Tap the court to score; Dink keeps track of who is serving, from which side, and when the game is won.
+
+Live at [dink.codeoni.com](https://dink.codeoni.com). The story behind it is at [codeoni.com/projects/dink](https://codeoni.com/projects/dink).
+
+## What it does
+
+- Scores singles and doubles, to 11, 15 or 21, with or without win-by-two.
+- Follows the serving rules: side-outs, the second server in doubles, the 0-0-2 start, and which side each player stands on.
+- Undoes any point.
+- Keeps a history of finished matches and remembers player names, in the browser. There is no account and no server.
+- Comes in five court styles (Court, Neon, Glass, Split, Paper). Each one re-skins the whole app.
+- Explains the rules of pickleball in a "How to play" guide.
+- Fills the screen on a phone, and becomes a card with a side rail on a wider screen.
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| `Source/` | The app: React 19, TypeScript, Vite, Tailwind v4, Zustand |
+| `Source/src/Utils/scoringEngine.ts` | The rules of scoring, as a pure function with tests beside it |
+| `Source/src/Components/Dink/` | Every screen, the scoreboard, the court styles and the theme |
+| `Source/legacy/index.html` | The original single-file version, kept for reference |
+| `docs/architecture.md` | How the code is organised, and the decisions behind it |
+| `docs/designs/dink-design.md` | The design specification: styles, colours, type, layout, motion |
+| `docs/designs/supabase-backend.md` | Design for an optional backend with accounts. Not built yet |
+| `docs/plans/supabase-backend.md` | The step-by-step plan for that backend |
+| `wrangler.jsonc` | Cloudflare Workers configuration |
+
+## Run it locally
+
+You need Node.js 20 or newer.
+
+```
+cd Source
+npm install
+npm run dev
+```
+
+Then open the address Vite prints.
+
+## Check your changes
+
+From `Source/`:
+
+```
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+```
+
+## Deploy
+
+Dink runs on Cloudflare Workers as static files. From the repository root:
+
+```
+npx wrangler deploy
+```
+
+This builds `Source/` and publishes `Source/dist`. To host your own copy, change `name` and `routes` in `wrangler.jsonc` first.
+
+## License
+
+[MIT](LICENSE). Use it, change it, host your own.
