@@ -4,7 +4,7 @@ How Dink is put together, and the decisions that are easy to undo by accident.
 
 ## What it is
 
-A browser-based pickleball scorekeeper. One flow: Home → New match → live court → Match complete → History, plus Settings and an in-app "How to play". There is no backend; everything is stored in the browser.
+A browser-based pickleball scorekeeper. One flow: Home → New match → live court → Match complete → History, plus Settings and an in-app "How to play". There is no backend; everything is stored in the browser. The one thing that leaves it is a pair of anonymous totals, visits and finished matches, which the live copy reports to codeoni.com (`src/Utils/report.ts`).
 
 It began as a single HTML file (kept at `Source/legacy/index.html`), was ported to a React app, and was then redesigned into the current Dink app.
 

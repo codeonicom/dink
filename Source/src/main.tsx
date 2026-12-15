@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 
 import { App } from './App';
+import { report } from './Utils/report';
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -15,6 +16,8 @@ const queryClient = new QueryClient({
         },
     },
 });
+
+report('visits');
 
 createRoot(document.getElementById('root')!).render(
     <React.StrictMode>

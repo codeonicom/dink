@@ -13,6 +13,7 @@ import { useHistoryStore } from '../../Stores/useHistoryStore';
 import { useMatchStore } from '../../Stores/useMatchStore';
 import { useSettingsStore } from '../../Stores/useSettingsStore';
 import type { MatchRecord } from '../../Types/Game';
+import { report } from '../../Utils/report';
 import { RulesScreen } from './Rules';
 import { CompleteScreen } from './Screens/Complete';
 import { HistoryScreen } from './Screens/History';
@@ -88,6 +89,7 @@ export function DinkApp() {
         if (rec) {
             addMatch(rec);
             setResult(rec);
+            report('games');
         }
         setScreen('complete');
     };
