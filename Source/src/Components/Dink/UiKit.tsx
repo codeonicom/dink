@@ -6,7 +6,7 @@
 import type { ButtonHTMLAttributes, CSSProperties, ReactElement, ReactNode } from 'react';
 
 import { Paddle } from './Atoms';
-import { accent, accentInk, T } from './theme';
+import { accent, accentInk, CODEONI_URL, T } from './theme';
 
 /* ─── Icons (simple, geometric) ───────────────────────────────────────── */
 interface IconProps {
@@ -336,14 +336,14 @@ interface AppFrameProps {
  * Responsive shell. Mobile: the app fills the viewport (the mockup). Tablet: a
  * centered elevated card. Desktop: a themed brand rail beside the app surface,
  * on an accent-glow backdrop. The layout/breakpoints live in `dink.css`; the
- * stage background is the live screen colour (passed in). The rail is decorative
- * and only shown on desktop (hidden via CSS otherwise).
+ * stage background is the live screen colour (passed in). The rail is only
+ * shown on desktop (hidden via CSS otherwise).
  */
 export function AppFrame({ children, screenBg = T.bg }: AppFrameProps) {
     return (
         <div className="dink-frame">
             <div className="dink-shell">
-                <aside className="dink-rail" aria-hidden="true">
+                <aside className="dink-rail">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
                         <div
                             style={{
@@ -403,7 +403,10 @@ export function AppFrame({ children, screenBg = T.bg }: AppFrameProps) {
                     </div>
 
                     <div style={{ fontFamily: T.body, fontSize: 12.5, color: T.muted, fontWeight: 600, opacity: 0.8 }}>
-                        Dink · v1 — a friendlier way to keep score.
+                        Dink · v1 — a friendlier way to keep score.{' '}
+                        <a href={CODEONI_URL} style={{ color: 'inherit' }}>
+                            by CodeOni
+                        </a>
                     </div>
                 </aside>
                 <div className="dink-stage" style={{ background: screenBg }}>

@@ -7,6 +7,9 @@
 
 import type { AccentKey, PaperAccentKey, SkinId } from '../../Types/Game';
 
+/** Where Dink is described: the "by CodeOni" link points here. */
+export const CODEONI_URL = 'https://codeoni.com/projects/dink';
+
 export const BRICO = '"Bricolage Grotesque", "Inter Tight", system-ui, sans-serif';
 export const INTER = '"Inter Tight", system-ui, sans-serif';
 export const SERIF = '"Fraunces", Georgia, serif';
