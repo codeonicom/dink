@@ -6,6 +6,8 @@
 
 **Tech Stack:** React 19, TypeScript, Vite 7, @supabase/supabase-js, @tanstack/react-query, Zustand, Vitest
 
+**Layout:** the app lives in `Source/`. Every `src/...` path and every `npm` command below is relative to `Source/`; `docs/...` paths are relative to the repository root.
+
 ---
 
 ## File Structure
@@ -40,7 +42,6 @@
 | `src/Components/Dink/Screens/History.tsx` | Accept loading/error states (props) and render them. |
 | `src/Components/Dink/Screens/Settings.tsx` | Add an "Account" section: magic-link + Google upgrade + sign-out. |
 | `docs/architecture.md` | Update the data-layer note (ky → `@supabase/supabase-js`) + structure/store list. |
-| `tasks/todo.md` | Add the Supabase initiative checklist + review. |
 
 ### Retire
 
@@ -1424,7 +1425,7 @@
   ```bash
   npx grep --version >/dev/null 2>&1 || true
   ```
-  Then search the codebase for `useHistoryStore` — expect matches only in `docs/architecture.md`, `tasks/todo.md`, and the `docs/` spec/plan (no `src/**` hits). Use the editor's search or:
+  Then search the codebase for `useHistoryStore` — expect matches only in `docs/architecture.md` and the `docs/` spec/plan (no `src/**` hits). Use the editor's search or:
   ```bash
   git grep -n useHistoryStore -- src
   ```
@@ -1446,11 +1447,10 @@
 
 ---
 
-### Task 18: Update docs (`docs/architecture.md` + `tasks/todo.md`)
+### Task 18: Update docs (`docs/architecture.md`)
 
 **Files:**
 - Modify: `docs/architecture.md` (State line ~16; Data line ~20; structure block ~63; "react-query is wired but unused" architectural note; Services note)
-- Modify: `tasks/todo.md` (add the initiative + review)
 
 - [ ] In `docs/architecture.md`, update the **State** bullet to drop `useHistoryStore`:
   ```
@@ -1470,20 +1470,6 @@
   ```
   - **Data layer is Supabase + react-query.** History/roster are read via react-query hooks (`useMatches`/`useRoster`) over `@supabase/supabase-js`, written via mutations (`useAddMatch`/`useRememberPlayers`). Settings stay in `useSettingsStore` (synchronous, localStorage-cached so theming paints instantly) and sync to Supabase via `useSettingsSync` (pull-on-auth, debounced write-through). Auth is anonymous-first (`AuthProvider`); RLS isolates per-user rows. Pure mappers in `Services/*` are unit-tested; network calls are manually verified. Don't reintroduce `ky`.
   ```
-- [ ] In `tasks/todo.md`, add a new initiative section above "Recently completed":
-  ```markdown
-  ## Active: Supabase backend (Approach B hybrid)
-
-  Per `docs/designs/supabase-backend.md` + plan
-  `docs/plans/supabase-backend.md`.
-
-  - [x] Deps + `.env.example`; committed `supabase/schema.sql` (schema + RLS).
-  - [x] Supabase client singleton + auth service + AuthProvider/useAuth.
-  - [x] Pure mappers (matches/roster/settings) with vitest tests.
-  - [x] react-query hooks (useMatches/useAddMatch, useRoster/useRememberPlayers) + useSettingsSync.
-  - [x] Rewired Autocomplete, History, DinkApp (auth gate + match flow), Settings (account upgrade).
-  - [x] Retired useHistoryStore; updated docs/architecture.md data-layer note.
-  ```
 - [ ] Lint (docs aren't linted, but run to confirm nothing else broke) + typecheck:
   ```bash
   npm run typecheck
@@ -1491,8 +1477,8 @@
   Expected: PASS.
 - [ ] Commit:
   ```bash
-  git add docs/architecture.md tasks/todo.md
-  git commit -m "docs(supabase): update data-layer notes + task log"
+  git add docs/architecture.md
+  git commit -m "docs(supabase): update data-layer notes"
   ```
 
 ---
