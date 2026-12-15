@@ -2,6 +2,8 @@
   "name": "dink",
   "compatibility_date": "2026-06-01",
   "routes": [{ "pattern": "dink.codeoni.com", "custom_domain": true }],
+  // Gives each preview of a branch an address on workers.dev. The live app stays on its own domain only.
+  "preview_urls": true,
   // Builds the app before every deploy, so "npx wrangler deploy" is the whole release.
   "build": {
     "command": "npm ci && npm run build",
@@ -10,5 +12,8 @@
   "assets": {
     "directory": "./Source/dist",
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Cloudflare needs this to build a preview of a branch ("npx wrangler preview").
+  // It is empty because the app is only files: a preview needs no settings of its own.
+  "previews": {}
 }
