@@ -15,7 +15,7 @@ It began as a single HTML file (kept at `Source/legacy/index.html`), was ported 
 - **Styling:** Tailwind v4 (through `@tailwindcss/vite`) and CSS variables for theme tokens
 - **State:** Zustand 5. `useMatchStore` (live match and snapshot undo), `useSettingsStore` (saved theme, accent and defaults), `useHistoryStore` (saved match history and player list)
 - **Routing:** react-router 7
-- **Data:** `@tanstack/react-query` and `ky` are installed and mounted but unused. They are there for a future backend (see `docs/designs/supabase-backend.md`)
+- **Data:** none yet. The app keeps everything in the browser. A data-fetching library will be added when the backend is built (see `docs/designs/supabase-backend.md`)
 - **Testing:** Vitest 4, Testing Library, jsdom
 - **Lint:** ESLint 9 (flat config) with `simple-import-sort`, `import`, `react-hooks`, `react-refresh` and `typescript-eslint`
 
@@ -26,7 +26,7 @@ Everything below is inside `Source/`.
 ```
 src/
   App.tsx                       - routes ("/" is the Dink app, anything else is the 404)
-  main.tsx                      - entry, react-query provider, BrowserRouter
+  main.tsx                      - entry, BrowserRouter
   Components/
     Dink/                       - the whole Dink app (token-driven inline styles)
       DinkApp.tsx               - shell: which screen is showing, per-style theming, match lifecycle
