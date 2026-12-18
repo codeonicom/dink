@@ -36,6 +36,7 @@ import { EditableName, Paddle } from './Atoms';
 import { ConfirmDialog, WinOverlay } from './Overlays';
 import { RulesSheet } from './Rules';
 import type { Skin } from './skins';
+import { FLIP_MS } from './theme';
 import { Icon } from './UiKit';
 
 type FlipFn = (id: string) => (el: HTMLElement | null) => void;
@@ -55,7 +56,7 @@ export function Scoreboard({
     onExit,
     onNewMatch,
     onFinish,
-    flipMs = 460,
+    flipMs = FLIP_MS,
 }: ScoreboardProps) {
     const sk = skin;
     const flip = useFlipper({

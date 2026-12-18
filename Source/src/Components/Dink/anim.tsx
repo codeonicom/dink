@@ -18,6 +18,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { MatchView } from '../../Stores/useMatchStore';
 import type { TeamIdx } from '../../Types/Game';
 import type { SkinFxColors } from './skins';
+import { FLIP_MS } from './theme';
 
 const PREFERS_REDUCED_MOTION =
     typeof window !== 'undefined' &&
@@ -28,7 +29,7 @@ type FlipNode = HTMLElement & { __flipAnim?: Animation };
 export type FlipRef = (el: HTMLElement | null) => void;
 
 /* ── FLIP ──────────────────────────────────────────────────────────────── */
-export function useFlipper({ duration = 460, easing = 'cubic-bezier(.4,0,.18,1)' } = {}) {
+export function useFlipper({ duration = FLIP_MS, easing = 'cubic-bezier(.4,0,.18,1)' } = {}) {
     const nodes = useRef(new Map<string, FlipNode>());
     const prev = useRef(new Map<string, { x: number; y: number }>());
     const cbs = useRef(new Map<string, FlipRef>());

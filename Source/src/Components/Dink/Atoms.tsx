@@ -2,6 +2,8 @@
 
 import type { CSSProperties } from 'react';
 
+import { NAME_MAX_LENGTH } from './theme';
+
 interface PaddleProps {
     size?: number;
     color?: string;
@@ -58,7 +60,7 @@ export function EditableName({
     onChange,
     style,
     placeholder = 'Name',
-    maxLength = 18,
+    maxLength = NAME_MAX_LENGTH,
 }: EditableNameProps) {
     return (
         <input

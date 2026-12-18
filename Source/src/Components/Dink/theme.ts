@@ -10,6 +10,12 @@ import type { AccentKey, PaperAccentKey, SkinId } from '../../Types/Game';
 /** Where Dink is described: the "by CodeOni" link points here. */
 export const CODEONI_URL = 'https://codeoni.com/projects/dink';
 
+/** Length of a FLIP move (a player or paddle changing court) at the default speed, in ms. */
+export const FLIP_MS = 460;
+
+/** Longest player name the name inputs accept. */
+export const NAME_MAX_LENGTH = 18;
+
 export const BRICO = '"Bricolage Grotesque", "Inter Tight", system-ui, sans-serif';
 export const INTER = '"Inter Tight", system-ui, sans-serif';
 export const SERIF = '"Fraunces", Georgia, serif';
@@ -157,6 +163,6 @@ export function resolveAccent(settings: AccentSettings): { c: string; ink: strin
 
 export const SPEEDS: Record<'calm' | 'default' | 'snappy', number> = {
     calm: 640,
-    default: 460,
+    default: FLIP_MS,
     snappy: 300,
 };

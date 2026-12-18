@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useHistoryStore } from '../../Stores/useHistoryStore';
 import { rosterSuggestions } from '../../Utils/roster';
-import { accent, T } from './theme';
+import { accent, NAME_MAX_LENGTH, T } from './theme';
 
 interface AutocompleteFieldProps {
     value: string;
@@ -76,7 +76,7 @@ export function AutocompleteField({
                 className="ex-edit-name"
                 placeholder={placeholder}
                 onChange={(e) => {
-                    onChange(e.target.value.slice(0, 18));
+                    onChange(e.target.value.slice(0, NAME_MAX_LENGTH));
                     setOpen(true);
                 }}
                 onFocus={() => setOpen(true)}

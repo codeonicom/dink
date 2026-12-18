@@ -23,7 +23,7 @@ import { SettingsScreen } from './Screens/Settings';
 import type { SetupResult } from './Screens/Setup';
 import { SetupScreen } from './Screens/Setup';
 import { SKINS } from './skins';
-import { APP_THEMES, resolveAccent, SPEEDS, T } from './theme';
+import { APP_THEMES, FLIP_MS, resolveAccent, SPEEDS, T } from './theme';
 import { AppFrame } from './UiKit';
 
 type ScreenName = 'home' | 'rules' | 'setup' | 'play' | 'complete' | 'history' | 'settings';
@@ -70,7 +70,7 @@ export function DinkApp() {
     }, []);
 
     const skin = SKINS[settings.courtStyle] || SKINS.court;
-    const flipMs = SPEEDS[settings.speed] || 460;
+    const flipMs = SPEEDS[settings.speed] || FLIP_MS;
 
     const handleStart = (cfg: SetupResult) => {
         settings.update({

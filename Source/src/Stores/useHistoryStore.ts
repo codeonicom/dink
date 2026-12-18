@@ -4,6 +4,9 @@ import { persist } from 'zustand/middleware';
 import type { MatchNames, MatchRecord, RosterEntry } from '../Types/Game';
 import { foldRoster } from '../Utils/roster';
 
+/** How many finished matches are kept; older ones drop off. */
+const HISTORY_LIMIT = 50;
+
 interface HistoryStore {
     matches: MatchRecord[];
     roster: RosterEntry[];
@@ -24,7 +27,7 @@ export const useHistoryStore = create<HistoryStore>()(
 
             addMatch: (rec) =>
                 set((s) => ({
-                    matches: [rec, ...s.matches].slice(0, 50),
+                    matches: [rec, ...s.matches].slice(0, HISTORY_LIMIT),
                     roster: foldRoster(s.roster, rec.names, Date.now()),
                 })),
 
