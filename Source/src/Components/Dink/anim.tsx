@@ -10,14 +10,14 @@
  *  • useAnnounce()     transient serve-change banner.
  *  • ServerTokenLayer  places the single travelling server paddle in the correct
  *                      court quadrant; FLIP glides it on change.
- *  • handleTap*        court tap → ripple + (point ⇒ +1 | side-out ⇒ travel). */
+ *  • handleTap         court tap → ripple + (point ⇒ +1 | side-out ⇒ travel). */
 
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import type { MatchView } from '../../Stores/useMatchStore';
 import type { TeamIdx } from '../../Types/Game';
-import type { SkinFxColors } from './Scoreboard';
+import type { SkinFxColors } from './skins';
 
 const PREFERS_REDUCED_MOTION =
     typeof window !== 'undefined' &&
@@ -339,22 +339,13 @@ export function ServerTokenLayer({
 /* ── Court tap handlers ────────────────────────────────────────────────── */
 type Fx = ReturnType<typeof useCourtFx>;
 
-export function handleTapSingles(e: React.MouseEvent, m: MatchView, fx: Fx, colors: SkinFxColors) {
+export function handleTap(e: React.MouseEvent, m: MatchView, fx: Fx, colors: SkinFxColors) {
     const r = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     const winner: TeamIdx = y < r.height / 2 ? 1 : 0;
+    const serverTeam = m.mode === 'singles' ? m.server : m.serverD.team;
     fx.ripple(x, y, colors.ripple);
-    if (winner === m.server) fx.point(winner, colors.point);
-    m.award(winner);
-}
-
-export function handleTapDoubles(e: React.MouseEvent, m: MatchView, fx: Fx, colors: SkinFxColors) {
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    const winner: TeamIdx = y < r.height / 2 ? 1 : 0;
-    fx.ripple(x, y, colors.ripple);
-    if (winner === m.serverD.team) fx.point(winner, colors.point);
+    if (winner === serverTeam) fx.point(winner, colors.point);
     m.award(winner);
 }

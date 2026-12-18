@@ -107,7 +107,8 @@ interface SkinTooltip {
     fg: string;
     weight: number;
 }
-interface SkinFx {
+/** Tap-effect colours for a skin: the +1 pip and the ripple. */
+export interface SkinFxColors {
     point: string;
     ripple: string;
 }
@@ -133,7 +134,7 @@ export interface Skin {
     pill: SkinPill;
     net: SkinNet;
     tooltip: SkinTooltip;
-    fx: SkinFx;
+    fx: SkinFxColors;
     accent: string;
     accentInk: string;
     overlayInk: string;

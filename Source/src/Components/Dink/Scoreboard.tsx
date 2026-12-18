@@ -12,6 +12,7 @@ import type { MatchView } from '../../Stores/useMatchStore';
 import type { Pair, TeamIdx } from '../../Types/Game';
 import type { Slot } from '../../Utils/courtView';
 import {
+    announceFromEvent,
     calloutLong,
     calloutString,
     doublesServeCell,
@@ -24,8 +25,7 @@ import {
 import {
     AnnounceLayer,
     CourtFxLayer,
-    handleTapDoubles,
-    handleTapSingles,
+    handleTap,
     ServerTokenLayer,
     useAnnounce,
     useCallout,
@@ -37,8 +37,6 @@ import { ConfirmDialog, WinOverlay } from './Overlays';
 import { RulesSheet } from './Rules';
 import type { Skin } from './skins';
 import { Icon } from './UiKit';
-
-export type SkinFxColors = { point: string; ripple: string };
 
 type FlipFn = (id: string) => (el: HTMLElement | null) => void;
 
@@ -81,8 +79,7 @@ export function Scoreboard({
 
     const onCourtClick = (e: React.MouseEvent) => {
         if (m.isOver) return;
-        if (single) handleTapSingles(e, m, fx, FX);
-        else handleTapDoubles(e, m, fx, FX);
+        handleTap(e, m, fx, FX);
     };
 
     return (
@@ -486,15 +483,8 @@ function ScoreFooter({ sk, isOver }: { sk: Skin; isOver: boolean }) {
 function useServeBanner(m: MatchView, announce: ReturnType<typeof useAnnounce>) {
     const evSeq = m.event?.seq;
     useEffect(() => {
-        const ev = m.event;
-        if (!ev || ev.kind === 'point' || ev.over) return;
-        if (ev.kind === 'second')
-            announce.show({
-                title: 'Service change',
-                body: `Second serve · ${ev.name}`,
-                team: ev.team,
-            });
-        else announce.show({ title: 'Side out', body: `${ev.name} serves`, team: ev.team });
+        const copy = announceFromEvent(m.event);
+        if (copy) announce.show(copy);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [evSeq]);
 }

@@ -1,7 +1,7 @@
 /* Overlays.tsx — win overlay + leave/restart confirm dialog for the scoreboard. */
 
 import type { MatchView } from '../../Stores/useMatchStore';
-import type { DoublesNames, Pair } from '../../Types/Game';
+import { recName } from './format';
 import type { Skin } from './skins';
 
 interface WinOverlayProps {
@@ -11,10 +11,7 @@ interface WinOverlayProps {
 }
 export function WinOverlay({ m, skin, onFinish }: WinOverlayProps) {
     const winner = m.winner!;
-    const winName =
-        m.mode === 'singles'
-            ? (m.names as Pair)[winner]
-            : (m.names as DoublesNames)[winner].join(' & ');
+    const winName = recName(m, winner);
 
     return (
         <div
