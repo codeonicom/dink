@@ -73,13 +73,6 @@ export interface MatchState {
     event: ServeEvent | null;
 }
 
-export const isSingles = (s: Pick<MatchState, 'mode'>): boolean => s.mode === 'singles';
-
-/** Narrow names to the singles pair. */
-export const singlesNames = (s: Pick<MatchState, 'names'>): Pair => s.names as Pair;
-/** Narrow names to the doubles structure. */
-export const doublesNames = (s: Pick<MatchState, 'names'>): DoublesNames => s.names as DoublesNames;
-
 /* ── A finished-match record (history + complete screen) ───────────────── */
 export interface MatchRecord {
     id: string;

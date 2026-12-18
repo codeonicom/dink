@@ -18,7 +18,7 @@ Live at [dink.codeoni.com](https://dink.codeoni.com). The story behind it is at 
 
 | Path | What it is |
 |---|---|
-| `Source/` | The app: React 19, TypeScript, Vite, Tailwind v4, Zustand |
+| `Source/` | The app: React 19, TypeScript, Vite, Zustand. Tailwind v4 is there only for its base reset; styling is inline styles and `dink.css` |
 | `Source/src/Utils/scoringEngine.ts` | The rules of scoring, as a pure function with tests beside it |
 | `Source/src/Components/Dink/` | Every screen, the scoreboard, the court styles and the theme |
 | `Source/legacy/index.html` | The original single-file version, kept for reference |
@@ -36,7 +36,7 @@ The copy at dink.codeoni.com adds one to two public totals on codeoni.com: one w
 
 ## Run it locally
 
-You need Node.js 22.19 or newer.
+Dink is developed and checked on Windows, macOS and Linux. You need Node.js 22.19 or newer (`.node-version` pins the major version for tools that read it).
 
 ```
 cd Source
@@ -48,7 +48,13 @@ Then open the address Vite prints.
 
 ## Check your changes
 
-From `Source/`:
+From `Source/`, run every check CI runs, in the same order, stopping at the first failure:
+
+```
+npm run check
+```
+
+Or run them one at a time:
 
 ```
 npm run typecheck

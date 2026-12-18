@@ -5,6 +5,9 @@
 
 import type { MatchNames, RosterEntry } from '../Types/Game';
 
+/** How many players the roster keeps; the least recent drop off. */
+const ROSTER_LIMIT = 80;
+
 const SKIP = new Set(['opponent', 'partner', 'player 1', 'player 2', 'player', '']);
 
 /** Flatten singles/doubles names into a flat list of strings. */
@@ -36,7 +39,7 @@ export function foldRoster(roster: RosterEntry[], names: MatchNames, now: number
     });
     list.sort((a, b) => b.at - a.at || b.n - a.n);
 
-    return list.slice(0, 80);
+    return list.slice(0, ROSTER_LIMIT);
 }
 
 /**

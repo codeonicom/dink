@@ -22,7 +22,7 @@ export function fmtDur(ms: number): string {
     return min < 60 ? `${min} min` : `${Math.floor(min / 60)}h ${min % 60}m`;
 }
 
-export function recName(rec: MatchRecord, team: TeamIdx): string {
+export function recName(rec: Pick<MatchRecord, 'mode' | 'names'>, team: TeamIdx): string {
     return rec.mode === 'singles'
         ? (rec.names as Pair)[team]
         : (rec.names as DoublesNames)[team].join(' & ');

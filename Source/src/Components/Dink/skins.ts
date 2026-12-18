@@ -8,7 +8,7 @@
 import type { SkinId } from '../../Types/Game';
 import { BRICO, INTER, SERIF } from './theme';
 
-/** Tiny fractal-noise paper grain for the Clean style. */
+/** Tiny fractal-noise paper grain for the Paper style. */
 export const PAPER_GRAIN_URL =
     'url("data:image/svg+xml;utf8,' +
     "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'>" +
@@ -107,7 +107,8 @@ interface SkinTooltip {
     fg: string;
     weight: number;
 }
-interface SkinFx {
+/** Tap-effect colours for a skin: the +1 pip and the ripple. */
+export interface SkinFxColors {
     point: string;
     ripple: string;
 }
@@ -133,7 +134,7 @@ export interface Skin {
     pill: SkinPill;
     net: SkinNet;
     tooltip: SkinTooltip;
-    fx: SkinFx;
+    fx: SkinFxColors;
     accent: string;
     accentInk: string;
     overlayInk: string;
