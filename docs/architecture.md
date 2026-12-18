@@ -12,7 +12,7 @@ It began as a single HTML file (kept at `Source/legacy/index.html`), was ported 
 
 - **Language:** TypeScript 5.9, React 19
 - **Build:** Vite 7
-- **Styling:** Tailwind v4 (through `@tailwindcss/vite`) and CSS variables for theme tokens
+- **Styling:** inline styles fed by theme tokens (CSS variables), plus `dink.css`. Tailwind v4 (through `@tailwindcss/vite`) is present only for its base reset; no component uses Tailwind classes
 - **State:** Zustand 5. `useMatchStore` (live match and snapshot undo), `useSettingsStore` (saved theme, accent and defaults), `useHistoryStore` (saved match history and player list)
 - **Routing:** react-router 7
 - **Data:** none yet. The app keeps everything in the browser. A data-fetching library will be added when the backend is built (see `docs/designs/supabase-backend.md`)
@@ -34,6 +34,7 @@ src/
                                   APP_THEMES, resolveAccent, SPEEDS, fonts
       skins.ts                  - the five court-style token maps and SKIN_ORDER
       dink.css                  - keyframes, pseudo-class rules, the responsive frame
+      format.ts                 - display formatters: fmtDate, fmtDur, recName
       Atoms.tsx / UiKit.tsx / Autocomplete.tsx   - shared UI kit and the responsive AppFrame
       anim.tsx                  - FLIP motion, +1 pips, ripple, announce banner, paddle token
       Scoreboard.tsx / Overlays.tsx              - the court board, win and confirm overlays
@@ -47,6 +48,7 @@ src/
     scoringEngine.test.ts       - its unit tests
     courtView.ts                - pure helpers that turn match state into what the court shows
     roster.ts                   - pure helpers for the player list (autocomplete)
+    report.ts                   - the anonymous visit and finished-match totals sent from the live copy
   Types/Game.ts                 - match model, record, roster, skin and accent types
 legacy/index.html               - the original single-file app, kept for reference
 ```
@@ -67,7 +69,7 @@ legacy/index.html               - the original single-file app, kept for referen
 
 - Imports are sorted by `eslint-plugin-simple-import-sort`. Run `npm run lint:fix` rather than ordering them by hand.
 - A component outside `Components/Dink/` that needs CSS keeps it beside itself (`Foo.tsx` and `Foo.css`).
-- Tailwind v4 is configured in CSS (`@theme`, `@layer`). There is no `tailwind.config.js`; do not add one.
+- Tailwind v4 is configured in CSS (`src/index.css`), where it only sets the page font. There is no `tailwind.config.js`; do not add one. Style components with token-fed inline styles and `dink.css`, not Tailwind classes.
 - Tests run in jsdom. Anything that measures layout has to be mocked or skipped.
 - `legacy/index.html` is a snapshot. Do not edit it.
 

@@ -18,7 +18,7 @@ Live at [dink.codeoni.com](https://dink.codeoni.com). The story behind it is at 
 
 | Path | What it is |
 |---|---|
-| `Source/` | The app: React 19, TypeScript, Vite, Tailwind v4, Zustand |
+| `Source/` | The app: React 19, TypeScript, Vite, Zustand. Tailwind v4 is there only for its base reset; styling is inline styles and `dink.css` |
 | `Source/src/Utils/scoringEngine.ts` | The rules of scoring, as a pure function with tests beside it |
 | `Source/src/Components/Dink/` | Every screen, the scoreboard, the court styles and the theme |
 | `Source/legacy/index.html` | The original single-file version, kept for reference |

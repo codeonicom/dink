@@ -486,7 +486,7 @@ function useServeBanner(m: MatchView, announce: ReturnType<typeof useAnnounce>) 
     useEffect(() => {
         const copy = announceFromEvent(m.event);
         if (copy) announce.show(copy);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- fires once per new serve event (seq); m and announce change every render
     }, [evSeq]);
 }
 

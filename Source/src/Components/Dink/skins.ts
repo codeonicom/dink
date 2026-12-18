@@ -8,7 +8,7 @@
 import type { SkinId } from '../../Types/Game';
 import { BRICO, INTER, SERIF } from './theme';
 
-/** Tiny fractal-noise paper grain for the Clean style. */
+/** Tiny fractal-noise paper grain for the Paper style. */
 export const PAPER_GRAIN_URL =
     'url("data:image/svg+xml;utf8,' +
     "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'>" +

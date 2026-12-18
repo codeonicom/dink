@@ -1,7 +1,7 @@
 /* UiKit.tsx — shared Dink UI: icons, buttons, controls, screen scaffold, frame.
- * Court-View language, themeable per Court Style. The fake phone frame + status
- * bar from the prototype are dropped; the app is responsive (mobile full-bleed,
- * desktop = brand rail + app surface). */
+ * Court-View language, themeable per Court Style. There is no fake phone frame
+ * or status bar; the app is responsive (mobile full-bleed, desktop = brand rail
+ * + app surface). */
 
 import type { ButtonHTMLAttributes, CSSProperties, ReactElement, ReactNode } from 'react';
 
@@ -367,7 +367,7 @@ interface AppFrameProps {
     screenBg?: string;
 }
 /**
- * Responsive shell. Mobile: the app fills the viewport (the mockup). Tablet: a
+ * Responsive shell. Mobile: the app fills the viewport. Tablet: a
  * centered elevated card. Desktop: a themed brand rail beside the app surface,
  * on an accent-glow backdrop. The layout/breakpoints live in `dink.css`; the
  * stage background is the live screen colour (passed in). The rail is only

@@ -60,13 +60,13 @@ export function DinkApp() {
         root.setProperty('--app-frame', th.frame);
         root.setProperty('--app-celebrate', th.celebrate);
         root.setProperty('--app-card-blur', th.blur);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- re-runs only when the theme fields change, not on every settings change
     }, [settings.courtStyle, settings.accent, settings.paperAccent]);
 
     // One-time: backfill the player catalogue from past matches.
     useEffect(() => {
         seedRoster();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- seeds the roster once, on mount
     }, []);
 
     const skin = SKINS[settings.courtStyle] || SKINS.court;

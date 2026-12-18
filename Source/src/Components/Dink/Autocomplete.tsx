@@ -29,7 +29,7 @@ export function AutocompleteField({
 
     const sugg = useMemo(
         () => (open ? rosterSuggestions(roster, value, exclude) : []),
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- exKey stands in for `exclude`, a new array on every render
         [open, value, exKey, roster]
     );
 

@@ -3,7 +3,7 @@
  * components render all five skins. Fonts are loaded in index.html.) */
 
 /* ── Responsive app shell ───────────────────────────────────────────────
- * Mobile: the app fills the viewport (the mockup). Tablet: a centered elevated
+ * Mobile: the app fills the viewport. Tablet: a centered elevated
  * card. Desktop: a themed brand rail beside the app surface, on an accent-glow
  * backdrop. */
 .dink-frame {
