@@ -147,7 +147,7 @@
   create policy "own settings" on public.settings for all
     using (auth.uid() = user_id) with check (auth.uid() = user_id);
   ```
-- [ ] Manual (not automatable here — note in the task, do NOT block): run this file in the Supabase SQL editor and complete the dashboard setup from spec §10 (anonymous sign-ins ON, Email provider ON, Google provider configured, Site URL + redirect URLs `https://dink.hawkz-pl.workers.dev` and `http://localhost:5173`). Copy the Project URL + anon key into `.env.local` and into Cloudflare Workers Build → "Variables and secrets".
+- [ ] Manual (not automatable here — note in the task, do NOT block): run this file in the Supabase SQL editor and complete the dashboard setup from spec §10 (anonymous sign-ins ON, Email provider ON, Google provider configured, Site URL + redirect URLs `https://dink.<your-subdomain>.workers.dev` and `http://localhost:5173`). Copy the Project URL + anon key into `.env.local` and into Cloudflare Workers Build → "Variables and secrets".
 - [ ] Commit:
   ```bash
   git add supabase/schema.sql
