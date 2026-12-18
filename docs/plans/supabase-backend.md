@@ -2,7 +2,7 @@
 
 **Goal:** Replace the app's `localStorage`-backed history/roster/settings with a per-user Supabase backend (multi-user, anonymous-first auth, RLS-isolated), so each user's data is durable and follows them across devices.
 
-**Architecture:** Approach B hybrid — match history + roster move to `@supabase/supabase-js` calls wrapped in `@tanstack/react-query` hooks (the already-mounted provider becomes the read/write layer; `useHistoryStore` is retired). Settings stay in `useSettingsStore` (Zustand + `localStorage` cache so theming paints instantly) but are hydrated from Supabase on auth-ready and write-through (debounced upsert) on change. Auth is silent `signInAnonymously()` on boot with optional magic-link / Google upgrade in Settings; row ownership is enforced server-side by RLS keyed on `auth.uid()`.
+**Architecture:** Approach B hybrid — match history + roster move to `@supabase/supabase-js` calls wrapped in `@tanstack/react-query` hooks (`@tanstack/react-query` and its provider will be added when the backend is built, by installing the package and re-adding the provider in `main.tsx`, and become the read/write layer; `useHistoryStore` is retired). Settings stay in `useSettingsStore` (Zustand + `localStorage` cache so theming paints instantly) but are hydrated from Supabase on auth-ready and write-through (debounced upsert) on change. Auth is silent `signInAnonymously()` on boot with optional magic-link / Google upgrade in Settings; row ownership is enforced server-side by RLS keyed on `auth.uid()`.
 
 **Tech Stack:** React 19, TypeScript, Vite 7, @supabase/supabase-js, @tanstack/react-query, Zustand, Vitest
 
@@ -812,7 +812,7 @@
 **Files:**
 - Modify: `src/main.tsx` (imports + the provider tree, lines 1-27)
 
-> The `QueryClientProvider` already exists. `AuthProvider` wraps inside it so hooks can use both.
+> `@tanstack/react-query` is not installed yet. First run `npm install @tanstack/react-query` and re-add the `QueryClient` and `QueryClientProvider` to `main.tsx`. `AuthProvider` wraps inside the provider so hooks can use both.
 
 - [ ] Add the import (lint:fix will sort it):
   ```ts
@@ -1450,7 +1450,7 @@
 ### Task 18: Update docs (`docs/architecture.md`)
 
 **Files:**
-- Modify: `docs/architecture.md` (State line ~16; Data line ~20; structure block ~63; "react-query is wired but unused" architectural note; Services note)
+- Modify: `docs/architecture.md` (State line ~16; Data line ~20; structure block ~63; "data layer" architectural note; Services note)
 
 - [ ] In `docs/architecture.md`, update the **State** bullet to drop `useHistoryStore`:
   ```
@@ -1466,7 +1466,7 @@
     Hooks/                        - useAuth, useMatches, useRoster, useSettingsSync, useDocumentTitle
     Stores/                       - useMatchStore, useSettingsStore
   ```
-- [ ] Replace the "**react-query is wired but unused**" architectural-decision paragraph with the active reality:
+- [ ] Replace the "**Data**" architectural-decision paragraph with the active reality:
   ```
   - **Data layer is Supabase + react-query.** History/roster are read via react-query hooks (`useMatches`/`useRoster`) over `@supabase/supabase-js`, written via mutations (`useAddMatch`/`useRememberPlayers`). Settings stay in `useSettingsStore` (synchronous, localStorage-cached so theming paints instantly) and sync to Supabase via `useSettingsSync` (pull-on-auth, debounced write-through). Auth is anonymous-first (`AuthProvider`); RLS isolates per-user rows. Pure mappers in `Services/*` are unit-tested; network calls are manually verified. Don't reintroduce `ky`.
   ```

@@ -36,7 +36,7 @@ The copy at dink.codeoni.com adds one to two public totals on codeoni.com: one w
 
 ## Run it locally
 
-You need Node.js 20 or newer.
+You need Node.js 22.19 or newer.
 
 ```
 cd Source
@@ -68,7 +68,7 @@ Dink runs on Cloudflare Workers as static files. From `Source/`:
 npm run deploy
 ```
 
-This builds `Source/` and publishes `Source/dist`. To host your own copy, change `name` and `routes` in `wrangler.jsonc` first.
+This runs a clean install and build first, then publishes `Source/dist`. To host your own copy, change `name` and `routes` in `wrangler.jsonc` first.
 
 ## License
 

@@ -34,7 +34,8 @@ Each data type uses the access pattern that fits it:
 
 - **History + roster** → `@supabase/supabase-js` calls wrapped in `@tanstack/react-query`
   hooks (list data; natural loading/error/empty states; lifts the current 50-match cap via
-  pagination). The existing react-query provider (currently mounted but unused) becomes the
+  pagination). `@tanstack/react-query` and its provider are not installed yet; they will be added when
+  the backend is built (install the package and mount the provider in `main.tsx`), and become the
   read/write layer. **`useHistoryStore` is retired.**
 - **Settings** → keep `useSettingsStore` (Zustand) as the **synchronous** source of truth +
   `localStorage` cache so theming (CSS vars) paints instantly with no flash. Swap its backend:
