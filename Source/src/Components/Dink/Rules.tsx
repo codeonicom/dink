@@ -18,7 +18,13 @@ function ServeDiagram() {
 
     return (
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <svg width="108" height="150" viewBox="0 0 108 150" style={{ flexShrink: 0, color: ink }} aria-hidden="true">
+            <svg
+                width="108"
+                height="150"
+                viewBox="0 0 108 150"
+                style={{ flexShrink: 0, color: ink }}
+                aria-hidden="true"
+            >
                 <rect
                     x="4"
                     y="4"
@@ -30,15 +36,79 @@ function ServeDiagram() {
                     strokeOpacity="0.32"
                     strokeWidth="1.4"
                 />
-                <line x1="4" y1="75" x2="104" y2="75" stroke="currentColor" strokeOpacity="0.5" strokeWidth="2" />
-                <rect x="4" y="56" width="100" height="19" fill="color-mix(in oklab, var(--accent) 14%, transparent)" />
-                <rect x="4" y="75" width="100" height="19" fill="color-mix(in oklab, var(--accent) 14%, transparent)" />
-                <line x1="4" y1="56" x2="104" y2="56" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" />
-                <line x1="4" y1="94" x2="104" y2="94" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" />
-                <line x1="54" y1="4" x2="54" y2="56" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" />
-                <line x1="54" y1="94" x2="54" y2="146" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1" />
-                <rect x="54" y="94" width="50" height="52" fill="color-mix(in oklab, var(--accent) 22%, transparent)" />
-                <rect x="4" y="4" width="50" height="52" fill="color-mix(in oklab, var(--accent) 12%, transparent)" />
+                <line
+                    x1="4"
+                    y1="75"
+                    x2="104"
+                    y2="75"
+                    stroke="currentColor"
+                    strokeOpacity="0.5"
+                    strokeWidth="2"
+                />
+                <rect
+                    x="4"
+                    y="56"
+                    width="100"
+                    height="19"
+                    fill="color-mix(in oklab, var(--accent) 14%, transparent)"
+                />
+                <rect
+                    x="4"
+                    y="75"
+                    width="100"
+                    height="19"
+                    fill="color-mix(in oklab, var(--accent) 14%, transparent)"
+                />
+                <line
+                    x1="4"
+                    y1="56"
+                    x2="104"
+                    y2="56"
+                    stroke="currentColor"
+                    strokeOpacity="0.3"
+                    strokeWidth="1"
+                />
+                <line
+                    x1="4"
+                    y1="94"
+                    x2="104"
+                    y2="94"
+                    stroke="currentColor"
+                    strokeOpacity="0.3"
+                    strokeWidth="1"
+                />
+                <line
+                    x1="54"
+                    y1="4"
+                    x2="54"
+                    y2="56"
+                    stroke="currentColor"
+                    strokeOpacity="0.3"
+                    strokeWidth="1"
+                />
+                <line
+                    x1="54"
+                    y1="94"
+                    x2="54"
+                    y2="146"
+                    stroke="currentColor"
+                    strokeOpacity="0.3"
+                    strokeWidth="1"
+                />
+                <rect
+                    x="54"
+                    y="94"
+                    width="50"
+                    height="52"
+                    fill="color-mix(in oklab, var(--accent) 22%, transparent)"
+                />
+                <rect
+                    x="4"
+                    y="4"
+                    width="50"
+                    height="52"
+                    fill="color-mix(in oklab, var(--accent) 12%, transparent)"
+                />
                 <line
                     x1="79"
                     y1="120"
@@ -50,17 +120,42 @@ function ServeDiagram() {
                     strokeLinecap="round"
                 />
                 <circle cx="79" cy="120" r="5" fill="var(--accent)" />
-                <circle cx="29" cy="30" r="3.5" fill="none" stroke="var(--accent)" strokeWidth="2" />
+                <circle
+                    cx="29"
+                    cy="30"
+                    r="3.5"
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth="2"
+                />
             </svg>
             <div>
-                <div style={{ fontFamily: T.display, fontWeight: 800, fontSize: 15, color: T.ink, marginBottom: 5 }}>
+                <div
+                    style={{
+                        fontFamily: T.display,
+                        fontWeight: 800,
+                        fontSize: 15,
+                        color: T.ink,
+                        marginBottom: 5,
+                    }}
+                >
                     Always serve cross-court (diagonally)
                 </div>
-                <div style={{ fontFamily: T.body, fontSize: 13, color: T.muted, lineHeight: 1.45, fontWeight: 500 }}>
-                    The serve always travels <b style={{ color: T.ink }}>diagonally</b>, clearing the kitchen into the box
-                    across from you. In <b style={{ color: T.ink }}>singles</b>, serve from the right on even scores and
-                    the left on odd. In <b style={{ color: T.ink }}>doubles</b>, server 1 is whoever is standing in the{' '}
-                    <b style={{ color: T.ink }}>right service court</b> when the team wins back the serve.
+                <div
+                    style={{
+                        fontFamily: T.body,
+                        fontSize: 13,
+                        color: T.muted,
+                        lineHeight: 1.45,
+                        fontWeight: 500,
+                    }}
+                >
+                    The serve always travels <b style={{ color: T.ink }}>diagonally</b>, clearing
+                    the kitchen into the box across from you. In{' '}
+                    <b style={{ color: T.ink }}>singles</b>, serve from the right on even scores and
+                    the left on odd. In <b style={{ color: T.ink }}>doubles</b>, server 1 is whoever
+                    is standing in the <b style={{ color: T.ink }}>right service court</b> when the
+                    team wins back the serve.
                 </div>
             </div>
         </div>
@@ -95,7 +190,15 @@ function RuleItem({ n, rule }: { n: number; rule: Rule }) {
                 {n}
             </div>
             <div>
-                <div style={{ fontFamily: T.display, fontWeight: 800, fontSize: 15.5, color: T.ink, marginBottom: 3 }}>
+                <div
+                    style={{
+                        fontFamily: T.display,
+                        fontWeight: 800,
+                        fontSize: 15.5,
+                        color: T.ink,
+                        marginBottom: 3,
+                    }}
+                >
                     {rule.title}
                 </div>
                 <div
@@ -138,9 +241,10 @@ const UNIVERSAL: Rule[] = [
         title: 'The basics',
         body: (
             <>
-                Games go to <b>11</b> (sometimes <b>15</b> or <b>21</b>) and you must <b>win by 2</b> — there&apos;s no
-                cap, so 10–10 plays on until a side leads by two. Only the side that&apos;s serving can score: win a
-                rally on the return and you take the serve, not a point.
+                Games go to <b>11</b> (sometimes <b>15</b> or <b>21</b>) and you must{' '}
+                <b>win by 2</b> — there&apos;s no cap, so 10–10 plays on until a side leads by two.
+                Only the side that&apos;s serving can score: win a rally on the return and you take
+                the serve, not a point.
             </>
         ),
     },
@@ -148,8 +252,9 @@ const UNIVERSAL: Rule[] = [
         title: 'The court',
         body: (
             <>
-                The court is <b>44 × 20 ft</b>. The 7-foot strip on each side of the net is the <b>kitchen</b> (the
-                non-volley zone); behind it a centre line splits each side into two <b>service boxes</b>.
+                The court is <b>44 × 20 ft</b>. The 7-foot strip on each side of the net is the{' '}
+                <b>kitchen</b> (the non-volley zone); behind it a centre line splits each side into
+                two <b>service boxes</b>.
             </>
         ),
     },
@@ -157,8 +262,8 @@ const UNIVERSAL: Rule[] = [
         title: 'Serving',
         body: (
             <>
-                Serve <b>underhand</b>, striking the ball below your waist. The serve travels diagonally and must land
-                past the kitchen in the service box across from you.
+                Serve <b>underhand</b>, striking the ball below your waist. The serve travels
+                diagonally and must land past the kitchen in the service box across from you.
             </>
         ),
     },
@@ -166,10 +271,11 @@ const UNIVERSAL: Rule[] = [
         title: 'Net serves & the line',
         body: (
             <>
-                A serve that <b>clips the net</b> and still lands in the correct service box is <b>good</b> — play on,
-                there&apos;s no replay. But the serve must clear the kitchen: landing in the non-volley zone{' '}
-                <b>or on the kitchen line</b> is a fault. That kitchen line is the only service-box line that
-                doesn&apos;t count — landing on any other line (sideline, baseline or centre) is in.
+                A serve that <b>clips the net</b> and still lands in the correct service box is{' '}
+                <b>good</b> — play on, there&apos;s no replay. But the serve must clear the kitchen:
+                landing in the non-volley zone <b>or on the kitchen line</b> is a fault. That
+                kitchen line is the only service-box line that doesn&apos;t count — landing on any
+                other line (sideline, baseline or centre) is in.
             </>
         ),
     },
@@ -177,8 +283,8 @@ const UNIVERSAL: Rule[] = [
         title: 'The two-bounce rule',
         body: (
             <>
-                Right after the serve the ball must bounce <b>once on each side</b> before it can be hit in the air:
-                serve bounces, return bounces, then volleys are allowed.
+                Right after the serve the ball must bounce <b>once on each side</b> before it can be
+                hit in the air: serve bounces, return bounces, then volleys are allowed.
             </>
         ),
     },
@@ -186,9 +292,10 @@ const UNIVERSAL: Rule[] = [
         title: 'The kitchen',
         body: (
             <>
-                The 7-foot zone at the net is the <b>non-volley zone</b>. You can&apos;t volley while standing in it or
-                on its line — and it&apos;s still a fault if your <b>momentum</b> from a volley carries you (or anything
-                you&apos;re wearing or holding) into the kitchen or onto the line, even after the ball is gone. Step in
+                The 7-foot zone at the net is the <b>non-volley zone</b>. You can&apos;t volley
+                while standing in it or on its line — and it&apos;s still a fault if your{' '}
+                <b>momentum</b> from a volley carries you (or anything you&apos;re wearing or
+                holding) into the kitchen or onto the line, even after the ball is gone. Step in
                 only to play a ball that has already bounced.
             </>
         ),
@@ -197,9 +304,9 @@ const UNIVERSAL: Rule[] = [
         title: 'Faults',
         body: (
             <>
-                A rally ends on a fault: the ball is hit <b>out</b> or <b>into the net</b> (a ball that nicks the net but
-                still lands in is good — play on), it&apos;s <b>volleyed from the kitchen</b>, or it breaks the
-                two-bounce rule.
+                A rally ends on a fault: the ball is hit <b>out</b> or <b>into the net</b> (a ball
+                that nicks the net but still lands in is good — play on), it&apos;s{' '}
+                <b>volleyed from the kitchen</b>, or it breaks the two-bounce rule.
             </>
         ),
     },
@@ -208,18 +315,28 @@ const UNIVERSAL: Rule[] = [
 const SINGLES: Rule[] = [
     {
         title: 'One server',
-        body: <>There&apos;s a single server per side. Keep serving — and scoring — as long as you keep winning rallies.</>,
+        body: (
+            <>
+                There&apos;s a single server per side. Keep serving — and scoring — as long as you
+                keep winning rallies.
+            </>
+        ),
     },
     {
         title: 'Side-out',
-        body: <>Lose a rally and the serve passes to your opponent. They don&apos;t get a point — only the server can score.</>,
+        body: (
+            <>
+                Lose a rally and the serve passes to your opponent. They don&apos;t get a point —
+                only the server can score.
+            </>
+        ),
     },
     {
         title: 'Reading the score',
         body: (
             <>
-                It&apos;s called as two numbers — <b>your score, then theirs</b>. Your score also sets your serve side:
-                right when even, left when odd.
+                It&apos;s called as two numbers — <b>your score, then theirs</b>. Your score also
+                sets your serve side: right when even, left when odd.
             </>
         ),
     },
@@ -230,8 +347,8 @@ const DOUBLES: Rule[] = [
         title: 'Both partners serve',
         body: (
             <>
-                Each player on a team serves before the serve passes over — except the very first service of the game,
-                when the starting team gets just <b>one</b> server.
+                Each player on a team serves before the serve passes over — except the very first
+                service of the game, when the starting team gets just <b>one</b> server.
             </>
         ),
     },
@@ -239,8 +356,8 @@ const DOUBLES: Rule[] = [
         title: 'Three-number score',
         body: (
             <>
-                The score is called as <b>your score – their score – server number</b> (1 or 2). Every game begins at{' '}
-                <b>0–0–2</b>.
+                The score is called as <b>your score – their score – server number</b> (1 or 2).
+                Every game begins at <b>0–0–2</b>.
             </>
         ),
     },
@@ -248,9 +365,9 @@ const DOUBLES: Rule[] = [
         title: 'Win, swap & repeat',
         body: (
             <>
-                Win a rally on serve and the two partners <b>swap sides</b>; the same player serves again. Lose it and
-                your partner serves next (server 2) — <b>from the other side</b>, since you don&apos;t swap on a service
-                change. Lose again — side-out.
+                Win a rally on serve and the two partners <b>swap sides</b>; the same player serves
+                again. Lose it and your partner serves next (server 2) — <b>from the other side</b>,
+                since you don&apos;t swap on a service change. Lose again — side-out.
             </>
         ),
     },
@@ -258,8 +375,9 @@ const DOUBLES: Rule[] = [
         title: 'Who serves first',
         body: (
             <>
-                When your team wins back the serve, <b>server 1 is whoever is standing in the right service court</b>.
-                Partners only swap sides when they score, so the score tells you who that is. Server 2 is then the
+                When your team wins back the serve,{' '}
+                <b>server 1 is whoever is standing in the right service court</b>. Partners only
+                swap sides when they score, so the score tells you who that is. Server 2 is then the
                 partner, serving from the left.
             </>
         ),
@@ -421,7 +539,13 @@ export function RulesSheet({ onClose }: { onClose: () => void }) {
                         ×
                     </button>
                 </div>
-                <div style={{ overflowY: 'auto', WebkitOverflowScrolling: 'touch', padding: '6px 20px 26px' }}>
+                <div
+                    style={{
+                        overflowY: 'auto',
+                        WebkitOverflowScrolling: 'touch',
+                        padding: '6px 20px 26px',
+                    }}
+                >
                     <RulesBody />
                 </div>
             </div>

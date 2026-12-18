@@ -80,7 +80,12 @@ export function DinkApp() {
             target: cfg.target,
             winByTwo: cfg.winByTwo,
         });
-        startMatch({ mode: cfg.mode, names: cfg.names, target: cfg.target, winByTwo: cfg.winByTwo });
+        startMatch({
+            mode: cfg.mode,
+            names: cfg.names,
+            target: cfg.target,
+            winByTwo: cfg.winByTwo,
+        });
         setScreen('play');
     };
 
@@ -120,7 +125,13 @@ export function DinkApp() {
     let body: React.ReactNode;
     if (screen === 'rules') body = <RulesScreen onBack={() => setScreen('home')} />;
     else if (screen === 'setup')
-        body = <SetupScreen initial={setupInitial} onBack={() => setScreen('home')} onStart={handleStart} />;
+        body = (
+            <SetupScreen
+                initial={setupInitial}
+                onBack={() => setScreen('home')}
+                onStart={handleStart}
+            />
+        );
     else if (screen === 'play')
         body = (
             <PlayScreen
@@ -141,9 +152,21 @@ export function DinkApp() {
             />
         );
     else if (screen === 'history')
-        body = <HistoryScreen history={matches} onBack={() => setScreen('home')} onClear={clearMatches} />;
+        body = (
+            <HistoryScreen
+                history={matches}
+                onBack={() => setScreen('home')}
+                onClear={clearMatches}
+            />
+        );
     else if (screen === 'settings')
-        body = <SettingsScreen settings={settings} onChange={(patch) => settings.update(patch)} onBack={() => setScreen('home')} />;
+        body = (
+            <SettingsScreen
+                settings={settings}
+                onChange={(patch) => settings.update(patch)}
+                onBack={() => setScreen('home')}
+            />
+        );
     else body = home;
 
     const screenBg = screen === 'complete' ? T.celebrate : screen === 'play' ? skin.screenBg : T.bg;

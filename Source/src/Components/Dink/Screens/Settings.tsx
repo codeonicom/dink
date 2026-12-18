@@ -22,17 +22,34 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
     const fixed = FIXED_ACCENTS[style];
     const accentVal = style === 'paper' ? settings.paperAccent : settings.accent;
     const pickAccent = (key: string) =>
-        style === 'paper' ? set({ paperAccent: key as PaperAccentKey }) : set({ accent: key as AccentKey });
+        style === 'paper'
+            ? set({ paperAccent: key as PaperAccentKey })
+            : set({ accent: key as AccentKey });
 
     return (
         <Screen>
             <TopBar title="Settings" onBack={onBack} />
 
             <Label>Theme</Label>
-            <div style={{ fontFamily: T.body, fontSize: 12.5, color: T.muted, margin: '-4px 0 12px', fontWeight: 500 }}>
+            <div
+                style={{
+                    fontFamily: T.body,
+                    fontSize: 12.5,
+                    color: T.muted,
+                    margin: '-4px 0 12px',
+                    fontWeight: 500,
+                }}
+            >
                 Sets the court and the whole app.
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 10, marginBottom: 24 }}>
+            <div
+                style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(5, 1fr)',
+                    gap: 10,
+                    marginBottom: 24,
+                }}
+            >
                 {SKIN_ORDER.map((key: SkinId) => {
                     const sk = SKINS[key];
                     const on = style === key;
@@ -60,7 +77,9 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
                                     borderRadius: 12,
                                     background: sk.swatch,
                                     border: key === 'paper' ? '1px solid rgba(20,24,26,.14)' : '0',
-                                    boxShadow: on ? `0 0 0 3px ${T.bg}, 0 0 0 5px ${accent}` : '0 2px 0 rgba(20,24,26,.1)',
+                                    boxShadow: on
+                                        ? `0 0 0 3px ${T.bg}, 0 0 0 5px ${accent}`
+                                        : '0 2px 0 rgba(20,24,26,.1)',
                                     transition: 'box-shadow .15s ease',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -68,10 +87,24 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
                                 }}
                             >
                                 {sk.swatchDot && (
-                                    <span style={{ width: 13, height: 13, borderRadius: '50%', background: sk.swatchDot }} />
+                                    <span
+                                        style={{
+                                            width: 13,
+                                            height: 13,
+                                            borderRadius: '50%',
+                                            background: sk.swatchDot,
+                                        }}
+                                    />
                                 )}
                             </span>
-                            <span style={{ fontFamily: T.body, fontWeight: 700, fontSize: 11.5, color: on ? T.ink : T.muted }}>
+                            <span
+                                style={{
+                                    fontFamily: T.body,
+                                    fontWeight: 700,
+                                    fontSize: 11.5,
+                                    color: on ? T.ink : T.muted,
+                                }}
+                            >
                                 {sk.label}
                             </span>
                         </button>
@@ -113,7 +146,14 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
                                         transition: 'box-shadow .15s ease',
                                     }}
                                 />
-                                <span style={{ fontFamily: T.body, fontWeight: 700, fontSize: 12, color: on ? T.ink : T.muted }}>
+                                <span
+                                    style={{
+                                        fontFamily: T.body,
+                                        fontWeight: 700,
+                                        fontSize: 12,
+                                        color: on ? T.ink : T.muted,
+                                    }}
+                                >
                                     {p.label}
                                 </span>
                             </button>
@@ -143,7 +183,14 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
                             border: '1px solid rgba(255,255,255,.25)',
                         }}
                     />
-                    <span style={{ fontFamily: T.body, fontSize: 13, fontWeight: 600, color: T.muted }}>
+                    <span
+                        style={{
+                            fontFamily: T.body,
+                            fontSize: 13,
+                            fontWeight: 600,
+                            color: T.muted,
+                        }}
+                    >
                         The {SKINS[style].label} theme uses a built-in accent.
                     </span>
                 </div>
@@ -160,7 +207,15 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
                 ]}
             />
 
-            <Card style={{ marginTop: 26, padding: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
+            <Card
+                style={{
+                    marginTop: 26,
+                    padding: 16,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 12,
+                }}
+            >
                 <div
                     style={{
                         width: 38,
@@ -176,7 +231,16 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
                     <Paddle size={16} color={accentInk} />
                 </div>
                 <div>
-                    <div style={{ fontFamily: T.display, fontWeight: 800, fontSize: 14, color: T.ink }}>Dink · v1</div>
+                    <div
+                        style={{
+                            fontFamily: T.display,
+                            fontWeight: 800,
+                            fontSize: 14,
+                            color: T.ink,
+                        }}
+                    >
+                        Dink · v1
+                    </div>
                     <div style={{ fontFamily: T.body, fontSize: 12.5, color: T.muted }}>
                         A friendlier way to keep score.{' '}
                         <a href={CODEONI_URL} style={{ color: 'inherit', fontWeight: 700 }}>

@@ -32,7 +32,7 @@ import {
     useCourtFx,
     useFlipper,
 } from './anim';
-import { EditableName,Paddle  } from './Atoms';
+import { EditableName, Paddle } from './Atoms';
 import { ConfirmDialog, WinOverlay } from './Overlays';
 import { RulesSheet } from './Rules';
 import type { Skin } from './skins';
@@ -51,9 +51,19 @@ interface ScoreboardProps {
     flipMs?: number;
 }
 
-export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460 }: ScoreboardProps) {
+export function Scoreboard({
+    m,
+    skin,
+    onExit,
+    onNewMatch,
+    onFinish,
+    flipMs = 460,
+}: ScoreboardProps) {
     const sk = skin;
-    const flip = useFlipper({ duration: Math.round(flipMs * 1.45), easing: 'cubic-bezier(.42,0,.16,1)' });
+    const flip = useFlipper({
+        duration: Math.round(flipMs * 1.45),
+        easing: 'cubic-bezier(.42,0,.16,1)',
+    });
     const fx = useCourtFx();
     const announce = useAnnounce();
     const callout = useCallout();
@@ -78,7 +88,11 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
         const ev = m.event;
         if (!ev || ev.kind === 'point' || ev.over) return;
         if (ev.kind === 'second')
-            announce.show({ title: 'Service change', body: `Second serve · ${ev.name}`, team: ev.team });
+            announce.show({
+                title: 'Service change',
+                body: `Second serve · ${ev.name}`,
+                team: ev.team,
+            });
         else announce.show({ title: 'Side out', body: `${ev.name} serves`, team: ev.team });
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [evSeq]);
@@ -113,7 +127,13 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
             {sk.ruled && (
                 <div
                     aria-hidden="true"
-                    style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0, backgroundImage: sk.ruled }}
+                    style={{
+                        position: 'absolute',
+                        inset: 0,
+                        pointerEvents: 'none',
+                        zIndex: 0,
+                        backgroundImage: sk.ruled,
+                    }}
                 />
             )}
 
@@ -129,7 +149,12 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
                     flexShrink: 0,
                 }}
             >
-                <button onClick={askExit} aria-label="Home" className="dink-btn" style={hdrBtn(sk, false, false, true)}>
+                <button
+                    onClick={askExit}
+                    aria-label="Home"
+                    className="dink-btn"
+                    style={hdrBtn(sk, false, false, true)}
+                >
                     {Icon.home({ s: 17, c: sk.header.plainInk })}
                 </button>
                 <button
@@ -157,7 +182,12 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
                 >
                     {label}
                 </span>
-                <button onClick={m.undo} disabled={!m.canUndo} className="dink-btn" style={hdrBtn(sk, false, !m.canUndo)}>
+                <button
+                    onClick={m.undo}
+                    disabled={!m.canUndo}
+                    className="dink-btn"
+                    style={hdrBtn(sk, false, !m.canUndo)}
+                >
                     <span style={{ fontSize: 16, lineHeight: 1, marginTop: -1 }}>↺</span> Undo
                 </button>
                 <button onClick={askNew} className="dink-btn" style={hdrBtn(sk, true, false)}>
@@ -165,7 +195,15 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
                 </button>
             </div>
 
-            <div style={{ position: 'relative', zIndex: 1, flex: 1, padding: '4px 14px 16px', minHeight: 0 }}>
+            <div
+                style={{
+                    position: 'relative',
+                    zIndex: 1,
+                    flex: 1,
+                    padding: '4px 14px 16px',
+                    minHeight: 0,
+                }}
+            >
                 <div
                     role="button"
                     tabIndex={0}
@@ -189,17 +227,19 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
                     {([1, 0] as TeamIdx[]).map((team) => (
                         <div
                             key={team}
-                            style={{
-                                position: 'absolute',
-                                left: 0,
-                                right: 0,
-                                [team === 1 ? 'top' : 'bottom']: 0,
-                                height: '50%',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                pointerEvents: 'none',
-                            } as CSSProperties}
+                            style={
+                                {
+                                    position: 'absolute',
+                                    left: 0,
+                                    right: 0,
+                                    [team === 1 ? 'top' : 'bottom']: 0,
+                                    height: '50%',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    pointerEvents: 'none',
+                                } as CSSProperties
+                            }
                         >
                             <div
                                 key={m.score[team]}
@@ -208,12 +248,18 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
                                     fontSize: single ? sk.score.size : sk.score.sizeD,
                                     fontWeight: sk.score.weight,
                                     lineHeight: 0.85,
-                                    color: serverTeam === team ? sk.score.servColor : sk.score.dimColor,
+                                    color:
+                                        serverTeam === team
+                                            ? sk.score.servColor
+                                            : sk.score.dimColor,
                                     opacity: serverTeam === team ? 1 : sk.score.dimOpacity,
                                     fontFamily: sk.score.font,
                                     fontVariantNumeric: 'tabular-nums',
                                     letterSpacing: sk.score.letter,
-                                    textShadow: serverTeam === team ? sk.score.shadowServ : sk.score.shadowDim,
+                                    textShadow:
+                                        serverTeam === team
+                                            ? sk.score.shadowServ
+                                            : sk.score.shadowDim,
                                     animation: 'fxNumPop .52s cubic-bezier(.3,1.18,.4,1) both',
                                 }}
                             >
@@ -225,7 +271,12 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
                     <BoardRow m={m} sk={sk} single={single} flip={flip} team={1} />
                     <BoardRow m={m} sk={sk} single={single} flip={flip} team={0} />
 
-                    <ServerTokenLayer team={sc.team} cellRight={sc.cellRight} flipRef={flip('paddle')} padding={sk.padding}>
+                    <ServerTokenLayer
+                        team={sc.team}
+                        cellRight={sc.cellRight}
+                        flipRef={flip('paddle')}
+                        padding={sk.padding}
+                    >
                         <BoardAvatar
                             m={m}
                             sk={sk}
@@ -289,7 +340,12 @@ export function Scoreboard({ m, skin, onExit, onNewMatch, onFinish, flipMs = 460
                             {calloutShort}
                         </button>
                         {callout.open && (
-                            <div style={{ ...tooltipBase(sk.tooltip.bg, sk.tooltip.fg), fontWeight: sk.tooltip.weight }}>
+                            <div
+                                style={{
+                                    ...tooltipBase(sk.tooltip.bg, sk.tooltip.fg),
+                                    fontWeight: sk.tooltip.weight,
+                                }}
+                            >
                                 {calloutFull}
                             </div>
                         )}
@@ -356,7 +412,18 @@ interface BoardAvatarProps {
     flipId?: string;
     isServ?: boolean;
 }
-function BoardAvatar({ m, sk, single, flip, team, slot, alignBadge = 'right', role = 'court', flipId, isServ }: BoardAvatarProps) {
+function BoardAvatar({
+    m,
+    sk,
+    single,
+    flip,
+    team,
+    slot,
+    alignBadge = 'right',
+    role = 'court',
+    flipId,
+    isServ,
+}: BoardAvatarProps) {
     const A = sk.avatar;
     const token = role === 'token';
     const name = single ? (m.names as Pair)[team] : slot!.name;
@@ -452,7 +519,15 @@ function BoardRow({ m, sk, single, flip, team }: BoardRowProps) {
         const onRight = singlesPOnRight(m, team);
         const serving = m.server === team;
         const avatar = (
-            <BoardAvatar m={m} sk={sk} single={single} flip={flip} team={team} flipId={`p${team}`} isServ={serving} />
+            <BoardAvatar
+                m={m}
+                sk={sk}
+                single={single}
+                flip={flip}
+                team={team}
+                flipId={`p${team}`}
+                isServ={serving}
+            />
         );
         if (onRight) right = avatar;
         else left = avatar;
@@ -519,10 +594,42 @@ function CourtLines({ lines }: { lines: Skin['lines'] }) {
                 aria-hidden="true"
             >
                 <rect x="0" y="84" width="100" height="32" fill={lines.kitchenFill} />
-                <line x1="0" y1="84" x2="100" y2="84" stroke={s} strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-                <line x1="0" y1="116" x2="100" y2="116" stroke={s} strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-                <line x1="50" y1="0" x2="50" y2="84" stroke={s} strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-                <line x1="50" y1="116" x2="50" y2="200" stroke={s} strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+                <line
+                    x1="0"
+                    y1="84"
+                    x2="100"
+                    y2="84"
+                    stroke={s}
+                    strokeWidth="1.4"
+                    vectorEffect="non-scaling-stroke"
+                />
+                <line
+                    x1="0"
+                    y1="116"
+                    x2="100"
+                    y2="116"
+                    stroke={s}
+                    strokeWidth="1.4"
+                    vectorEffect="non-scaling-stroke"
+                />
+                <line
+                    x1="50"
+                    y1="0"
+                    x2="50"
+                    y2="84"
+                    stroke={s}
+                    strokeWidth="1.4"
+                    vectorEffect="non-scaling-stroke"
+                />
+                <line
+                    x1="50"
+                    y1="116"
+                    x2="50"
+                    y2="200"
+                    stroke={s}
+                    strokeWidth="1.4"
+                    vectorEffect="non-scaling-stroke"
+                />
             </svg>
         );
     }
@@ -534,11 +641,52 @@ function CourtLines({ lines }: { lines: Skin['lines'] }) {
             preserveAspectRatio="none"
             aria-hidden="true"
         >
-            <rect x="6" y="6" width="88" height="188" fill="none" stroke={s} strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
-            <line x1="6" y1="84" x2="94" y2="84" stroke={s} strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
-            <line x1="6" y1="116" x2="94" y2="116" stroke={s} strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
-            <line x1="50" y1="6" x2="50" y2="84" stroke={s} strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
-            <line x1="50" y1="116" x2="50" y2="194" stroke={s} strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
+            <rect
+                x="6"
+                y="6"
+                width="88"
+                height="188"
+                fill="none"
+                stroke={s}
+                strokeWidth="0.7"
+                vectorEffect="non-scaling-stroke"
+            />
+            <line
+                x1="6"
+                y1="84"
+                x2="94"
+                y2="84"
+                stroke={s}
+                strokeWidth="0.7"
+                vectorEffect="non-scaling-stroke"
+            />
+            <line
+                x1="6"
+                y1="116"
+                x2="94"
+                y2="116"
+                stroke={s}
+                strokeWidth="0.7"
+                vectorEffect="non-scaling-stroke"
+            />
+            <line
+                x1="50"
+                y1="6"
+                x2="50"
+                y2="84"
+                stroke={s}
+                strokeWidth="0.7"
+                vectorEffect="non-scaling-stroke"
+            />
+            <line
+                x1="50"
+                y1="116"
+                x2="50"
+                y2="194"
+                stroke={s}
+                strokeWidth="0.7"
+                vectorEffect="non-scaling-stroke"
+            />
             <rect x="6" y="84" width="88" height="32" fill={lines.kitchenFill} />
         </svg>
     );
@@ -556,7 +704,8 @@ function GlassBlobs() {
                     width: 200,
                     height: 200,
                     borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(255,255,255,.16) 0%, transparent 70%)',
+                    background:
+                        'radial-gradient(circle, rgba(255,255,255,.16) 0%, transparent 70%)',
                 }}
             />
             <div

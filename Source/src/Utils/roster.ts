@@ -50,9 +50,7 @@ export function rosterSuggestions(
     limit = 6
 ): string[] {
     const q = (query || '').trim().toLowerCase();
-    const ex = new Set(
-        exclude.map((x) => (x || '').trim().toLowerCase()).filter(Boolean)
-    );
+    const ex = new Set(exclude.map((x) => (x || '').trim().toLowerCase()).filter(Boolean));
     const list = roster.filter((p) => {
         const k = p.name.toLowerCase();
         if (ex.has(k)) return false;

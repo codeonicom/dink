@@ -55,7 +55,10 @@ export function useFlipper({ duration = 460, easing = 'cubic-bezier(.4,0,.18,1)'
                 if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
                     el.__flipAnim?.cancel();
                     el.__flipAnim = el.animate(
-                        [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+                        [
+                            { transform: `translate(${dx}px, ${dy}px)` },
+                            { transform: 'translate(0, 0)' },
+                        ],
                         { duration, easing }
                     );
                 }
@@ -89,7 +92,8 @@ export function useCourtFx() {
 
     return {
         items,
-        ripple: (x: number, y: number, color: string) => add({ type: 'ripple', x, y, color, ttl: 850 }),
+        ripple: (x: number, y: number, color: string) =>
+            add({ type: 'ripple', x, y, color, ttl: 850 }),
         point: (team: TeamIdx, color: string) => add({ type: 'point', team, color, ttl: 1350 }),
     };
 }
@@ -98,7 +102,13 @@ export function CourtFxLayer({ items }: { items: FxItem[] }) {
     return (
         <div
             aria-hidden="true"
-            style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 6 }}
+            style={{
+                position: 'absolute',
+                inset: 0,
+                pointerEvents: 'none',
+                overflow: 'hidden',
+                zIndex: 6,
+            }}
         >
             {items.map((it) =>
                 it.type === 'ripple' ? (
@@ -196,7 +206,13 @@ interface AnnounceColors {
     fg: string;
     accent: string;
 }
-export function AnnounceLayer({ item, colors }: { item: AnnounceItem | null; colors: AnnounceColors }) {
+export function AnnounceLayer({
+    item,
+    colors,
+}: {
+    item: AnnounceItem | null;
+    colors: AnnounceColors;
+}) {
     if (!item) return null;
     // Sit in the gap between the centre callout and that side's big score,
     // leaning toward the net, on the serving team's half (team 1 = top).
@@ -269,7 +285,13 @@ interface ServerTokenLayerProps {
     padding?: string;
     children: ReactNode;
 }
-export function ServerTokenLayer({ team, cellRight, flipRef, padding = '16px 0', children }: ServerTokenLayerProps) {
+export function ServerTokenLayer({
+    team,
+    cellRight,
+    flipRef,
+    padding = '16px 0',
+    children,
+}: ServerTokenLayerProps) {
     const cell = (t: TeamIdx, right: boolean) => (
         <div style={{ display: 'flex', justifyContent: 'center' }}>
             {team === t && cellRight === right ? <div ref={flipRef}>{children}</div> : null}
@@ -288,11 +310,25 @@ export function ServerTokenLayer({ team, cellRight, flipRef, padding = '16px 0',
                 zIndex: 5,
             }}
         >
-            <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', alignItems: 'start' }}>
+            <div
+                style={{
+                    flex: 1,
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    alignItems: 'start',
+                }}
+            >
                 {cell(1, false)}
                 {cell(1, true)}
             </div>
-            <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', alignItems: 'end' }}>
+            <div
+                style={{
+                    flex: 1,
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    alignItems: 'end',
+                }}
+            >
                 {cell(0, false)}
                 {cell(0, true)}
             </div>

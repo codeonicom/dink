@@ -57,7 +57,9 @@ export function WinOverlay({ m, skin, onFinish }: WinOverlayProps) {
             >
                 {winName}
                 <br />
-                <span style={{ fontSize: 18, fontWeight: 700, color: 'rgba(255,255,255,.8)' }}>wins it</span>
+                <span style={{ fontSize: 18, fontWeight: 700, color: 'rgba(255,255,255,.8)' }}>
+                    wins it
+                </span>
             </div>
             <button
                 onClick={onFinish}
@@ -89,7 +91,14 @@ interface ConfirmDialogProps {
     onConfirm: () => void;
     onCancel: () => void;
 }
-export function ConfirmDialog({ skin, title, body, confirmLabel, onConfirm, onCancel }: ConfirmDialogProps) {
+export function ConfirmDialog({
+    skin,
+    title,
+    body,
+    confirmLabel,
+    onConfirm,
+    onCancel,
+}: ConfirmDialogProps) {
     const dark = skin.id === 'paper' ? '#2A2520' : '#14181A';
 
     return (
@@ -124,7 +133,14 @@ export function ConfirmDialog({ skin, title, body, confirmLabel, onConfirm, onCa
                     animation: 'dinkPop .32s cubic-bezier(.3,1.3,.5,1) both',
                 }}
             >
-                <div style={{ fontWeight: 900, fontSize: 21, color: '#14181A', letterSpacing: '-0.01em' }}>
+                <div
+                    style={{
+                        fontWeight: 900,
+                        fontSize: 21,
+                        color: '#14181A',
+                        letterSpacing: '-0.01em',
+                    }}
+                >
                     {title}
                 </div>
                 <div

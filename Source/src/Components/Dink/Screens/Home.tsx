@@ -13,13 +13,26 @@ interface HomeScreenProps {
     onRules: () => void;
     onOpenSettings: () => void;
 }
-export function HomeScreen({ history, onNew, onHistory, onRules, onOpenSettings }: HomeScreenProps) {
+export function HomeScreen({
+    history,
+    onNew,
+    onHistory,
+    onRules,
+    onOpenSettings,
+}: HomeScreenProps) {
     const recent = history.slice(0, 3);
     const played = history.length;
 
     return (
         <Screen>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 }}>
+            <div
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginTop: 6,
+                }}
+            >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
                     <div
                         style={{
@@ -67,7 +80,15 @@ export function HomeScreen({ history, onNew, onHistory, onRules, onOpenSettings 
                     <br />
                     not the arguments.
                 </div>
-                <div style={{ fontFamily: T.body, fontSize: 15, color: T.muted, marginTop: 10, fontWeight: 500 }}>
+                <div
+                    style={{
+                        fontFamily: T.body,
+                        fontSize: 15,
+                        color: T.muted,
+                        marginTop: 10,
+                        fontWeight: 500,
+                    }}
+                >
                     Tap the court to score. Dink tracks serving, side-outs and the win.
                 </div>
             </div>
@@ -76,13 +97,28 @@ export function HomeScreen({ history, onNew, onHistory, onRules, onOpenSettings 
                 <Btn onClick={onNew} style={{ fontSize: 17, padding: '18px 22px' }}>
                     {Icon.plus({ s: 20, c: accentInk })} New match
                 </Btn>
-                <Btn kind="ghost" onClick={onRules} style={{ fontSize: 15, padding: '14px 22px', whiteSpace: 'nowrap' }}>
+                <Btn
+                    kind="ghost"
+                    onClick={onRules}
+                    style={{ fontSize: 15, padding: '14px 22px', whiteSpace: 'nowrap' }}
+                >
                     {Icon.book({ s: 18, c: T.ink })} How to play
                 </Btn>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: '28px 0 12px' }}>
-                <span style={{ fontFamily: T.display, fontWeight: 800, fontSize: 15, color: T.ink }}>Recent</span>
+            <div
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    margin: '28px 0 12px',
+                }}
+            >
+                <span
+                    style={{ fontFamily: T.display, fontWeight: 800, fontSize: 15, color: T.ink }}
+                >
+                    Recent
+                </span>
                 {played > 0 && (
                     <button
                         onClick={onHistory}
@@ -103,11 +139,29 @@ export function HomeScreen({ history, onNew, onHistory, onRules, onOpenSettings 
 
             {recent.length === 0 ? (
                 <Card style={{ padding: '30px 22px', textAlign: 'center' }}>
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10, opacity: 0.5 }}>
+                    <div
+                        style={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            marginBottom: 10,
+                            opacity: 0.5,
+                        }}
+                    >
                         {Icon.clock({ s: 26, c: T.muted })}
                     </div>
-                    <div style={{ fontFamily: T.display, fontWeight: 800, fontSize: 15, color: T.ink }}>No games yet</div>
-                    <div style={{ fontFamily: T.body, fontSize: 13.5, color: T.muted, marginTop: 4 }}>
+                    <div
+                        style={{
+                            fontFamily: T.display,
+                            fontWeight: 800,
+                            fontSize: 15,
+                            color: T.ink,
+                        }}
+                    >
+                        No games yet
+                    </div>
+                    <div
+                        style={{ fontFamily: T.body, fontSize: 13.5, color: T.muted, marginTop: 4 }}
+                    >
                         Your finished matches show up here.
                     </div>
                 </Card>
