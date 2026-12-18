@@ -1,9 +1,11 @@
 /* Scoreboard.tsx — the court-shaped score page (singles + doubles).
  *
- * Receives a live match view `m` + a `skin` and renders all five court styles
- * from one component (every visual value is read from `skin`). Reuses the FLIP /
- * token / fx layer from anim.tsx. When the match is won it locks scoring and
- * shows a win overlay with a "See result" CTA. */
+ * `Scoreboard` receives a live match view `m` + a `skin`, owns the hooks and
+ * dialog state, and lays out small module-scope pieces (header, court surface,
+ * score digits, net callout, footer, players). Every visual value is read from
+ * `skin`, so one set of components renders all five court styles. Reuses the
+ * FLIP / token / fx layer from anim.tsx. When the match is won it locks scoring
+ * and shows a win overlay with a "See result" CTA. */
 
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
@@ -95,7 +97,7 @@ export function Scoreboard({
                 onUndo={m.undo}
                 onNew={askNew}
             />
-            <Court
+            <CourtSurface
                 m={m}
                 sk={sk}
                 single={single}
@@ -242,7 +244,7 @@ function ScoreHeader({
     );
 }
 
-interface CourtProps {
+interface CourtSurfaceProps {
     m: MatchView;
     sk: Skin;
     single: boolean;
@@ -254,7 +256,7 @@ interface CourtProps {
     onFinish: () => void;
 }
 /** The tappable court: lines, scores, players, server paddle, effects, net and win overlay. */
-function Court({
+function CourtSurface({
     m,
     sk,
     single,
@@ -264,7 +266,7 @@ function Court({
     callout,
     onClick,
     onFinish,
-}: CourtProps) {
+}: CourtSurfaceProps) {
     const sc = single ? singlesServeCell(m) : doublesServeCell(m);
     const announceColors = {
         bg: sk.id === 'paper' ? '#2A2520' : '#14181A',
@@ -486,7 +488,7 @@ function useServeBanner(m: MatchView, announce: ReturnType<typeof useAnnounce>) 
     useEffect(() => {
         const copy = announceFromEvent(m.event);
         if (copy) announce.show(copy);
-        // eslint-disable-next-line react-hooks/exhaustive-deps -- fires once per new serve event (seq); m and announce change every render
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- fires once per new serve event (seq), not on every score or rename; announce is a new object every render
     }, [evSeq]);
 }
 
@@ -589,7 +591,7 @@ function BoardAvatar({
                 </div>
                 {token && (
                     <ServerBadge
-                        A={A}
+                        avatar={A}
                         alignBadge={alignBadge}
                         number={single ? undefined : m.serverD.number}
                     />
@@ -619,11 +621,11 @@ function BoardAvatar({
 
 /** The small paddle badge pinned to the avatar that holds the server token. */
 function ServerBadge({
-    A,
+    avatar,
     alignBadge,
     number,
 }: {
-    A: Skin['avatar'];
+    avatar: Skin['avatar'];
     alignBadge: 'left' | 'right';
     number: number | undefined;
 }) {
@@ -637,15 +639,15 @@ function ServerBadge({
                     width: 24,
                     height: 24,
                     borderRadius: '50%',
-                    background: A.tokenBg,
-                    border: A.tokenBorder,
+                    background: avatar.tokenBg,
+                    border: avatar.tokenBorder,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                 } as CSSProperties
             }
         >
-            <Paddle size={11} color={A.paddle} number={number} inkColor={A.paddleInk} />
+            <Paddle size={11} color={avatar.paddle} number={number} inkColor={avatar.paddleInk} />
         </div>
     );
 }

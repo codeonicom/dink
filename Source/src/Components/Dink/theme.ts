@@ -10,7 +10,7 @@ import type { AccentKey, PaperAccentKey, SkinId } from '../../Types/Game';
 /** Where Dink is described: the "by CodeOni" link points here. */
 export const CODEONI_URL = 'https://codeoni.com/projects/dink';
 
-/** Length of a FLIP move (a player or paddle changing court) at the default speed, in ms. */
+/** Base FLIP duration in ms at the default speed; the scoreboard scales it by 1.45 for court moves. */
 export const FLIP_MS = 460;
 
 /** Longest player name the name inputs accept. */
