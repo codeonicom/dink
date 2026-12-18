@@ -1,5 +1,8 @@
 name: Check
 
+permissions:
+  contents: read
+
 on:
   pull_request:
   push:
@@ -12,10 +15,10 @@ jobs:
       run:
         working-directory: Source
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version-file: Source/package.json
+          node-version: 22
           cache: npm
           cache-dependency-path: Source/package-lock.json
       - run: npm ci
