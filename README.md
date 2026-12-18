@@ -36,7 +36,7 @@ The copy at dink.codeoni.com adds one to two public totals on codeoni.com: one w
 
 ## Run it locally
 
-You need Node.js 22.19 or newer.
+Dink is developed and checked on Windows, macOS and Linux. You need Node.js 22.19 or newer (`.node-version` pins the major version for tools that read it).
 
 ```
 cd Source
@@ -48,7 +48,13 @@ Then open the address Vite prints.
 
 ## Check your changes
 
-From `Source/`:
+From `Source/`, run every check CI runs, in the same order, stopping at the first failure:
+
+```
+npm run check
+```
+
+Or run them one at a time:
 
 ```
 npm run typecheck
