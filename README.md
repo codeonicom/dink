@@ -62,10 +62,10 @@ Set `VITE_BASE_PATH` when building if the app is served from a sub-path instead 
 
 ## Deploy
 
-Dink runs on Cloudflare Workers as static files. From `Source/`:
+Dink runs on Cloudflare Workers as static files. From the repository root, not `Source/`, because the deploy reinstalls `Source/node_modules`:
 
 ```
-npm run deploy
+npx wrangler deploy
 ```
 
 This runs a clean install and build first, then publishes `Source/dist`. To host your own copy, change `name` and `routes` in `wrangler.jsonc` first.
