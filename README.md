@@ -53,16 +53,19 @@ From `Source/`:
 ```
 npm run typecheck
 npm run lint
+npm run format:check
 npm run test
 npm run build
 ```
 
+Set `VITE_BASE_PATH` when building if the app is served from a sub-path instead of the site root (it defaults to `/`).
+
 ## Deploy
 
-Dink runs on Cloudflare Workers as static files. From the repository root:
+Dink runs on Cloudflare Workers as static files. From `Source/`:
 
 ```
-npx wrangler deploy
+npm run deploy
 ```
 
 This builds `Source/` and publishes `Source/dist`. To host your own copy, change `name` and `routes` in `wrangler.jsonc` first.
