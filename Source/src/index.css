@@ -2,35 +2,35 @@
 
 /* Colours the 404 page and the page body still read. */
 :root {
-    --clr-bg: #f0f5ff;
-    --clr-primary: #1b72ef;
-    --clr-text: #1a2744;
-    --clr-muted: #6b7fa3;
+  --clr-bg: #f0f5ff;
+  --clr-primary: #1b72ef;
+  --clr-text: #1a2744;
+  --clr-muted: #6b7fa3;
 }
 
 /* The page font (the body and the 404 page); Dink's own screens set theirs inline. */
 @theme inline {
-    --font-sans: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 /* ── Base ───────────────────────────────────────── */
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html,
 body {
-    height: 100%;
+  height: 100%;
 }
 
 body {
-    font-family: var(--font-sans);
-    background: var(--clr-bg);
-    color: var(--clr-text);
-    min-height: 100%;
-    overflow-x: hidden;
+  font-family: var(--font-sans);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  min-height: 100%;
+  overflow-x: hidden;
 }

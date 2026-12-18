@@ -22,8 +22,8 @@ export type DoublesNames = [Pair, Pair];
 export type MatchNames = Pair | DoublesNames;
 
 export interface DoublesServer {
-    team: TeamIdx;
-    number: ServerNum;
+  team: TeamIdx;
+  number: ServerNum;
 }
 
 /** Doubles court positions per team: [rightCourtIdx, leftCourtIdx]. */
@@ -32,65 +32,65 @@ export type Positions = [[number, number], [number, number]];
 export type ServeEventKind = 'point' | 'sideout' | 'second';
 
 export interface ServeEvent {
-    kind: ServeEventKind;
-    /** Name of whoever is serving after this event (for the announce banner). */
-    name: string;
-    /** Serving team after the event (0 = bottom half, 1 = top half). */
-    team: TeamIdx;
-    /** True when this event ended the game. */
-    over: boolean;
-    /** Monotonic counter so the banner re-fires on every new event. */
-    seq: number;
+  kind: ServeEventKind;
+  /** Name of whoever is serving after this event (for the announce banner). */
+  name: string;
+  /** Serving team after the event (0 = bottom half, 1 = top half). */
+  team: TeamIdx;
+  /** True when this event ended the game. */
+  over: boolean;
+  /** Monotonic counter so the banner re-fires on every new event. */
+  seq: number;
 }
 
 export interface MatchConfig {
-    mode: Mode;
-    names: MatchNames;
-    target: Target;
-    winByTwo: boolean;
+  mode: Mode;
+  names: MatchNames;
+  target: Target;
+  winByTwo: boolean;
 }
 
 /** The pure, snapshot-able core of a live match. Timestamps live in the store. */
 export interface MatchState {
-    mode: Mode;
-    names: MatchNames;
-    target: Target;
-    winByTwo: boolean;
-    score: [number, number];
-    /** Singles server (0 | 1). */
-    server: TeamIdx;
-    /** Doubles server. */
-    serverD: DoublesServer;
-    /** Doubles: index (0|1) of the player on `serverD.team` currently serving.
-     * Tracked explicitly because server 1 vs 2 share the same score/positions —
-     * only the serving player differs (the partner takes over as server 2). */
-    serverPlayer: number;
-    /** Doubles court positions per team: [rightCourtIdx, leftCourtIdx]. */
-    positions: Positions;
-    /** True until the first side-out (the 0-0-2 first-service rule). */
-    isFirstService: boolean;
-    /** Last serve-change event, for the announce banner. */
-    event: ServeEvent | null;
+  mode: Mode;
+  names: MatchNames;
+  target: Target;
+  winByTwo: boolean;
+  score: [number, number];
+  /** Singles server (0 | 1). */
+  server: TeamIdx;
+  /** Doubles server. */
+  serverD: DoublesServer;
+  /** Doubles: index (0|1) of the player on `serverD.team` currently serving.
+   * Tracked explicitly because server 1 vs 2 share the same score/positions —
+   * only the serving player differs (the partner takes over as server 2). */
+  serverPlayer: number;
+  /** Doubles court positions per team: [rightCourtIdx, leftCourtIdx]. */
+  positions: Positions;
+  /** True until the first side-out (the 0-0-2 first-service rule). */
+  isFirstService: boolean;
+  /** Last serve-change event, for the announce banner. */
+  event: ServeEvent | null;
 }
 
 /* ── A finished-match record (history + complete screen) ───────────────── */
 export interface MatchRecord {
-    id: string;
-    mode: Mode;
-    /** Singles: [string, string]; doubles: [[string,string],[string,string]]. */
-    names: MatchNames;
-    score: [number, number];
-    winner: TeamIdx;
-    target: Target;
-    durationMs: number;
-    date: number;
+  id: string;
+  mode: Mode;
+  /** Singles: [string, string]; doubles: [[string,string],[string,string]]. */
+  names: MatchNames;
+  score: [number, number];
+  winner: TeamIdx;
+  target: Target;
+  durationMs: number;
+  date: number;
 }
 
 /* ── Player roster (autocomplete catalogue) ────────────────────────────── */
 export interface RosterEntry {
-    name: string;
-    /** Times played. */
-    n: number;
-    /** Last-played timestamp. */
-    at: number;
+  name: string;
+  /** Times played. */
+  n: number;
+  /** Last-played timestamp. */
+  at: number;
 }
