@@ -124,7 +124,7 @@ RLS explicitly above.)
   on their current anonymous session (no silent account switch, no cross-account merge). Their
   anon data is only ever orphaned if they later sign into the other account directly.
 - **Redirects:** Supabase Auth needs Site URL + redirect URLs:
-  `https://dink.hawkz-pl.workers.dev` (prod) and `http://localhost:5173` (dev).
+  `https://dink.<your-subdomain>.workers.dev` (prod) and `http://localhost:5173` (dev).
   Client uses `detectSessionInUrl: true` to complete magic-link/OAuth callbacks.
 
 ## 6. Client data layer
