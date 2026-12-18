@@ -47,7 +47,9 @@ export function SetupScreen({ initial, onBack, onStart }: SetupScreenProps) {
         const clean: Pair | DoublesNames =
             mode === 'singles'
                 ? (s.map((n, i) => n.trim() || SINGLES_FALLBACK[i]) as Pair)
-                : (d.map((tm, ti) => tm.map((n, i) => n.trim() || DOUBLES_FALLBACK[ti][i]) as Pair) as DoublesNames);
+                : (d.map(
+                      (tm, ti) => tm.map((n, i) => n.trim() || DOUBLES_FALLBACK[ti][i]) as Pair
+                  ) as DoublesNames);
         onStart({ mode, names: clean, target, winByTwo, singlesNames: s, doublesNames: d });
     };
 
@@ -68,7 +70,12 @@ export function SetupScreen({ initial, onBack, onStart }: SetupScreenProps) {
             <Label style={{ marginTop: 22 }}>Players</Label>
             {mode === 'singles' ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    <AutocompleteField value={s[0]} onChange={(v) => setS([v, s[1]])} placeholder="You" exclude={[s[1]]} />
+                    <AutocompleteField
+                        value={s[0]}
+                        onChange={(v) => setS([v, s[1]])}
+                        placeholder="You"
+                        exclude={[s[1]]}
+                    />
                     <div
                         style={{
                             textAlign: 'center',
@@ -81,12 +88,27 @@ export function SetupScreen({ initial, onBack, onStart }: SetupScreenProps) {
                     >
                         VS
                     </div>
-                    <AutocompleteField value={s[1]} onChange={(v) => setS([s[0], v])} placeholder="Opponent" exclude={[s[0]]} />
+                    <AutocompleteField
+                        value={s[1]}
+                        onChange={(v) => setS([s[0], v])}
+                        placeholder="Opponent"
+                        exclude={[s[0]]}
+                    />
                 </div>
             ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                    <TeamFields label="Team 1" names={d[0]} others={d[1]} onChange={(t) => setD([t, d[1]])} />
-                    <TeamFields label="Team 2" names={d[1]} others={d[0]} onChange={(t) => setD([d[0], t])} />
+                    <TeamFields
+                        label="Team 1"
+                        names={d[0]}
+                        others={d[1]}
+                        onChange={(t) => setD([t, d[1]])}
+                    />
+                    <TeamFields
+                        label="Team 2"
+                        names={d[1]}
+                        others={d[0]}
+                        onChange={(t) => setD([d[0], t])}
+                    />
                 </div>
             )}
 
@@ -111,7 +133,16 @@ export function SetupScreen({ initial, onBack, onStart }: SetupScreenProps) {
                 }}
             >
                 <div>
-                    <div style={{ fontFamily: T.display, fontWeight: 800, fontSize: 14.5, color: T.ink }}>Win by 2</div>
+                    <div
+                        style={{
+                            fontFamily: T.display,
+                            fontWeight: 800,
+                            fontSize: 14.5,
+                            color: T.ink,
+                        }}
+                    >
+                        Win by 2
+                    </div>
                     <div style={{ fontFamily: T.body, fontSize: 12.5, color: T.muted }}>
                         Keep playing until a 2-point lead
                     </div>
@@ -137,7 +168,15 @@ interface TeamFieldsProps {
 function TeamFields({ label, names, others = [], onChange }: TeamFieldsProps) {
     return (
         <div>
-            <div style={{ fontFamily: T.display, fontWeight: 800, fontSize: 12.5, color: T.ink, marginBottom: 7 }}>
+            <div
+                style={{
+                    fontFamily: T.display,
+                    fontWeight: 800,
+                    fontSize: 12.5,
+                    color: T.ink,
+                    marginBottom: 7,
+                }}
+            >
                 {label}
             </div>
             <div style={{ display: 'flex', gap: 8 }}>

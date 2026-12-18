@@ -21,13 +21,25 @@ export const Icon = {
     ),
     chev: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
         <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-            <path d="M9 6l6 6-6 6" stroke={c} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+                d="M9 6l6 6-6 6"
+                stroke={c}
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
         </svg>
     ),
     clock: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
         <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="8.5" stroke={c} strokeWidth="1.8" />
-            <path d="M12 7.5V12l3 2" stroke={c} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+                d="M12 7.5V12l3 2"
+                stroke={c}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
         </svg>
     ),
     list: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
@@ -37,7 +49,13 @@ export const Icon = {
     ),
     home: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
         <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-            <path d="M4 11l8-6 8 6M6 10v8h12v-8" stroke={c} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+                d="M4 11l8-6 8 6M6 10v8h12v-8"
+                stroke={c}
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
         </svg>
     ),
     bolt: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
@@ -97,7 +115,12 @@ export function Btn({ kind = 'primary', children, style, ...rest }: BtnProps) {
     const kinds: Record<BtnKind, CSSProperties> = {
         primary: { background: accent, color: accentInk, boxShadow: '0 6px 0 rgba(20,24,26,.14)' },
         secondary: { background: T.ink, color: '#fff', boxShadow: '0 6px 0 rgba(20,24,26,.16)' },
-        ghost: { background: 'transparent', color: T.ink, boxShadow: 'none', border: `1.5px solid ${T.line}` },
+        ghost: {
+            background: 'transparent',
+            color: T.ink,
+            boxShadow: 'none',
+            border: `1.5px solid ${T.line}`,
+        },
     };
 
     return (
@@ -119,7 +142,12 @@ interface SegmentedProps<V extends string | number> {
     style?: CSSProperties;
 }
 
-export function Segmented<V extends string | number>({ value, onChange, options, style }: SegmentedProps<V>) {
+export function Segmented<V extends string | number>({
+    value,
+    onChange,
+    options,
+    style,
+}: SegmentedProps<V>) {
     return (
         <div
             style={{
@@ -282,13 +310,19 @@ export function TopBar({ title, onBack, right }: TopBarProps) {
             }}
         >
             {onBack ? (
-                <button onClick={onBack} aria-label="Back" style={{ ...chrome(T.ink), marginLeft: -8, fontSize: 26 }}>
+                <button
+                    onClick={onBack}
+                    aria-label="Back"
+                    style={{ ...chrome(T.ink), marginLeft: -8, fontSize: 26 }}
+                >
                     ‹
                 </button>
             ) : (
                 <span style={{ width: 26 }} />
             )}
-            <span style={{ fontFamily: T.display, fontWeight: 800, fontSize: 16, color: T.ink }}>{title}</span>
+            <span style={{ fontFamily: T.display, fontWeight: 800, fontSize: 16, color: T.ink }}>
+                {title}
+            </span>
             <span style={{ width: 26, display: 'flex', justifyContent: 'flex-end' }}>{right}</span>
         </div>
     );
@@ -397,12 +431,20 @@ export function AppFrame({ children, screenBg = T.bg }: AppFrameProps) {
                                 maxWidth: 260,
                             }}
                         >
-                            Tap the court to score. Dink tracks serving, side-outs and the win — across
-                            singles and doubles.
+                            Tap the court to score. Dink tracks serving, side-outs and the win —
+                            across singles and doubles.
                         </div>
                     </div>
 
-                    <div style={{ fontFamily: T.body, fontSize: 12.5, color: T.muted, fontWeight: 600, opacity: 0.8 }}>
+                    <div
+                        style={{
+                            fontFamily: T.body,
+                            fontSize: 12.5,
+                            color: T.muted,
+                            fontWeight: 600,
+                            opacity: 0.8,
+                        }}
+                    >
                         Dink · v1 — a friendlier way to keep score.{' '}
                         <a href={CODEONI_URL} style={{ color: 'inherit' }}>
                             by CodeOni

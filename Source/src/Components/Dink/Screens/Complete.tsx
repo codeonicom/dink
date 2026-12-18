@@ -51,7 +51,8 @@ export function CompleteScreen({ rec, onRematch, onNew, onHome }: CompleteScreen
                     flex: 1,
                     minHeight: 0,
                     overflowY: 'auto',
-                    padding: 'max(20px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom))',
+                    padding:
+                        'max(20px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom))',
                     display: 'flex',
                     flexDirection: 'column',
                     position: 'relative',
@@ -110,11 +111,25 @@ export function CompleteScreen({ rec, onRematch, onNew, onHome }: CompleteScreen
                     >
                         {recName(rec, w)}
                     </div>
-                    <div style={{ fontFamily: T.body, fontWeight: 600, fontSize: 15, color: 'rgba(255,255,255,.7)' }}>
+                    <div
+                        style={{
+                            fontFamily: T.body,
+                            fontWeight: 600,
+                            fontSize: 15,
+                            color: 'rgba(255,255,255,.7)',
+                        }}
+                    >
                         takes the game
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'flex-end', gap: 16, margin: '22px 0 6px' }}>
+                    <div
+                        style={{
+                            display: 'flex',
+                            alignItems: 'flex-end',
+                            gap: 16,
+                            margin: '22px 0 6px',
+                        }}
+                    >
                         <ScorePill v={rec.score[w]} active />
                         <span
                             style={{
@@ -141,10 +156,18 @@ export function CompleteScreen({ rec, onRematch, onNew, onHome }: CompleteScreen
                         Rematch
                     </Btn>
                     <div style={{ display: 'flex', gap: 10 }}>
-                        <Btn kind="ghost" onClick={onNew} style={{ color: '#fff', borderColor: 'rgba(255,255,255,.22)' }}>
+                        <Btn
+                            kind="ghost"
+                            onClick={onNew}
+                            style={{ color: '#fff', borderColor: 'rgba(255,255,255,.22)' }}
+                        >
                             New match
                         </Btn>
-                        <Btn kind="ghost" onClick={onHome} style={{ color: '#fff', borderColor: 'rgba(255,255,255,.22)' }}>
+                        <Btn
+                            kind="ghost"
+                            onClick={onHome}
+                            style={{ color: '#fff', borderColor: 'rgba(255,255,255,.22)' }}
+                        >
                             Home
                         </Btn>
                     </div>

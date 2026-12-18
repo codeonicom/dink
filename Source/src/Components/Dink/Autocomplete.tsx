@@ -15,7 +15,12 @@ interface AutocompleteFieldProps {
     exclude?: string[];
 }
 
-export function AutocompleteField({ value, onChange, placeholder, exclude }: AutocompleteFieldProps) {
+export function AutocompleteField({
+    value,
+    onChange,
+    placeholder,
+    exclude,
+}: AutocompleteFieldProps) {
     const roster = useHistoryStore((s) => s.roster);
     const [open, setOpen] = useState(false);
     const [hi, setHi] = useState(-1);
@@ -141,7 +146,9 @@ export function AutocompleteField({ value, onChange, placeholder, exclude }: Aut
                                 textAlign: 'left',
                                 borderRadius: 9,
                                 background:
-                                    i === hi ? 'color-mix(in oklch, var(--accent) 13%, transparent)' : 'transparent',
+                                    i === hi
+                                        ? 'color-mix(in oklch, var(--accent) 13%, transparent)'
+                                        : 'transparent',
                                 padding: '9px 10px',
                                 fontFamily: T.body,
                                 fontWeight: 700,
@@ -167,7 +174,13 @@ export function AutocompleteField({ value, onChange, placeholder, exclude }: Aut
                             >
                                 {(name.trim()[0] || '·').toUpperCase()}
                             </span>
-                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <span
+                                style={{
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
+                                    whiteSpace: 'nowrap',
+                                }}
+                            >
                                 {name}
                             </span>
                         </button>

@@ -15,7 +15,16 @@ export function MatchRow({ rec, onClick }: MatchRowProps) {
     const l = (1 - w) as 0 | 1;
 
     return (
-        <Card onClick={onClick} style={{ padding: 14, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 13 }}>
+        <Card
+            onClick={onClick}
+            style={{
+                padding: 14,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 13,
+            }}
+        >
             <div
                 style={{
                     width: 42,
@@ -43,7 +52,8 @@ export function MatchRow({ rec, onClick }: MatchRowProps) {
                         textOverflow: 'ellipsis',
                     }}
                 >
-                    {recName(rec, w)} <span style={{ color: T.muted, fontWeight: 600 }}>def.</span> {recName(rec, l)}
+                    {recName(rec, w)} <span style={{ color: T.muted, fontWeight: 600 }}>def.</span>{' '}
+                    {recName(rec, l)}
                 </div>
                 <div style={{ fontFamily: T.body, fontSize: 12.5, color: T.muted, marginTop: 2 }}>
                     {rec.mode === 'singles' ? 'Singles' : 'Doubles'} · {fmtDate(rec.date)}

@@ -10,7 +10,13 @@ interface PaddleProps {
     style?: CSSProperties;
 }
 
-export function Paddle({ size = 20, color = 'currentColor', number, inkColor = '#fff', style }: PaddleProps) {
+export function Paddle({
+    size = 20,
+    color = 'currentColor',
+    number,
+    inkColor = '#fff',
+    style,
+}: PaddleProps) {
     return (
         <svg
             width={size}
