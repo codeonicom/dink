@@ -16,13 +16,17 @@ The values here are copied from `Source/src/Components/Dink/theme.ts`, `skins.ts
 
 | Screen | Purpose |
 |---|---|
-| Home | Start a match, open the rules, reach History and Settings |
+| Home | Start a match, open the rules, reach History and Settings. A quiet line of site links closes the screen (on desktop the rail carries it) |
 | Setup | Singles or doubles, player names (with suggestions), play to 11, 15 or 21, win by two |
 | Play | The live court. Tap to score, undo, open the rules sheet, leave or restart |
 | Complete | The result, with the winner celebrated |
 | History | Finished matches |
-| Settings | Court style, accent, animation speed, about |
+| Settings | Court style, accent, animation speed, about (with the site links) |
 | How to play | The rules of pickleball, as a screen from Home and a sheet during play |
+
+## Site links
+
+One group of three links leads back to the CodeOni site, in this order: "by CodeOni" (the home page), "Playground" (codeoni.com/playground) and "About Dink" (Dink's project page). It sits in the desktop rail, at the end of Home, in the Settings about card and on the 404 page, and nowhere else, so the scoring, setup, result, history and rules screens stay uncluttered on a phone. The links use the style's muted text colour and wrap on narrow screens.
 
 ## Court styles
 
@@ -79,7 +83,7 @@ Fonts are loaded from Google Fonts in `Source/index.html`. Scores on the court a
 | 768px and up | A centred card, up to 440px wide and 880px tall, 30px corners, on the style's frame colour with a soft accent glow |
 | 1024px and up | A 340px brand rail joins the card on the left; the app surface is 452px wide. Home's own heading is hidden because the rail carries it |
 
-The rail holds the Dink mark, the line "Keep score, not the arguments.", a short description, and the version line with the "by CodeOni" link.
+The rail holds the Dink mark, the line "Keep score, not the arguments.", a short description, and the version line with the site links.
 
 The court itself: two halves with the net between them, each half split into a right and a left service court, with the kitchen nearest the net. The bottom half is the first team.
 

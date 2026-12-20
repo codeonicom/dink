@@ -7,8 +7,8 @@ import type { Settings } from '../../../Stores/useSettingsStore';
 import type { AccentKey, PaperAccentKey, SkinId } from '../../../Types/Game';
 import { Paddle } from '../Atoms';
 import { SKIN_ORDER, SKINS } from '../skins';
-import { accent, ACCENT_PICKERS, accentInk, CODEONI_URL, FIXED_ACCENTS, T } from '../theme';
-import { Card, Label, Screen, Segmented, TopBar } from '../UiKit';
+import { accent, ACCENT_PICKERS, accentInk, FIXED_ACCENTS, T } from '../theme';
+import { Card, Label, Screen, Segmented, SiteLinks, TopBar } from '../UiKit';
 
 interface SettingsScreenProps {
   settings: Settings;
@@ -242,11 +242,9 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
             Dink · v1
           </div>
           <div style={{ fontFamily: T.body, fontSize: 12.5, color: T.muted }}>
-            A friendlier way to keep score.{' '}
-            <a href={CODEONI_URL} style={{ color: 'inherit', fontWeight: 700 }}>
-              by CodeOni
-            </a>
+            A friendlier way to keep score.
           </div>
+          <SiteLinks style={{ fontWeight: 700 }} />
         </div>
       </Card>
     </Screen>

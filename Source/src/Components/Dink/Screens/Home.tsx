@@ -3,7 +3,7 @@
 import type { MatchRecord } from '../../../Types/Game';
 import { Paddle } from '../Atoms';
 import { accent, accentInk, T } from '../theme';
-import { Btn, Card, chrome, Icon, Screen } from '../UiKit';
+import { Btn, Card, chrome, Icon, Screen, SiteLinks } from '../UiKit';
 import { MatchRow } from './MatchRow';
 
 interface HomeScreenProps {
@@ -168,6 +168,8 @@ export function HomeScreen({
           ))}
         </div>
       )}
+
+      <SiteLinks className="dink-home-links" style={{ marginTop: 28, justifyContent: 'center' }} />
     </Screen>
   );
 }
