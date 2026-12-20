@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 
+import { SiteLinks } from '../Components/Dink/UiKit';
 import { useDocumentTitle } from '../Hooks/useDocumentTitle';
 
 export function NotFound() {
@@ -12,6 +13,7 @@ export function NotFound() {
       <Link to="/" style={{ color: 'var(--clr-primary)', fontWeight: 700 }}>
         Back to Dink
       </Link>
+      <SiteLinks style={{ marginTop: 24, justifyContent: 'center' }} />
     </div>
   );
 }

@@ -76,6 +76,10 @@
   .dink-home-hero {
     display: none;
   }
+  /* ...and the rail carries the site links too. */
+  .dink-home-links {
+    display: none;
+  }
 }
 
 /* Editable name inputs (shared across setup + scoreboard). */
