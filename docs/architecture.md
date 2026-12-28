@@ -26,7 +26,7 @@ Everything below is inside `Source/`.
 ```
 src/
   App.tsx                       - routes ("/" is the Dink app, anything else is the 404)
-  main.tsx                      - entry, BrowserRouter
+  main.tsx                      - entry, BrowserRouter, service worker registration
   Components/
     Dink/                       - the whole Dink app (token-driven inline styles)
       DinkApp.tsx               - shell: which screen is showing, match lifecycle
@@ -60,7 +60,15 @@ src/
     graphemes.ts                - cutting names and taking initials without splitting an emoji
     roster.ts                   - pure helpers for the player list (autocomplete)
     report.ts                   - the anonymous visit and finished-match totals sent from the live copy
+  ServiceWorker/
+    sw.ts                       - the service worker: saves the app for offline use (built to /sw.js)
+    routing.ts                  - pure rules for how each request is treated, with tests
+    register.ts                 - starts the worker in production builds
+    messages.ts                 - the type of the message the app sends the worker
   Types/Game.ts                 - match model, record, roster, skin and accent types
+public/                         - icons, web manifest and share image, served as they are
+art/                            - sources of the icons and the share image
+vite.serviceWorker.ts           - build step that writes the file list into sw.js
 legacy/index.html               - the original single-file app, kept for reference
 ```
 
@@ -79,6 +87,8 @@ legacy/index.html               - the original single-file app, kept for referen
 - **Dink components use inline styles fed by tokens.** One component has to render five themes exactly, so styles are objects built from `theme.ts` and `skins.ts`. `dink.css` holds only what inline styles cannot express: keyframes, pseudo-classes and media queries. Do not convert these to per-component CSS files.
 - **The frame is responsive.** `AppFrame` and `dink.css`: full screen on a phone; a centred raised card from 768px; a brand rail beside the app from 1024px. The screens themselves are the same at every size.
 - **Screens are state, not routes.** `useScreenHistory` keeps the current screen in state and mirrors it in browser history, so the back button moves between screens without changing the address. During a match, `useBackGuard` lets the court ask before leaving. After a reload the app stays on the screen it was on (an unfinished match opens on the court, or on Settings if that was open over it), and the history is unwound if it ends up Home. The router only separates the app from the 404 page.
+- **Offline never outranks a new deployment.** The service worker asks the network first for every page and uses the saved copy only when that fails. Build files have a content hash in their name and are served from the cache. A page that takes more than 3 seconds gives way to the saved one; the late reply still refreshes it. The saved page must name this build's own entry files, so another deployment's page is never saved beside the wrong files, during a rollout or after a dropped signal. Each build has its own cache, named after its files, `index.html` and the public files, and filled when the worker installs; older ones are deleted when it takes over. A missing build file comes back from the host as the app's HTML with status 200, so HTML is never saved for anything but the page. `/legacy/` and other sites are left alone, except Google Fonts.
+- **`sw.js` is one file.** It cannot import, and the app and worker are built in the same pass, so they must not share any code at run time; the build fails if they do. No `_headers` file is needed: Cloudflare serves static files with `max-age=0, must-revalidate`.
 - **The rules guide is part of the app.** `Rules.tsx` exports a full screen (from Home) and a sheet (from the `?` during a match). Both follow the theme.
 - **Folders are PascalCase.** `Components/`, `Stores/`, `Utils/` and so on.
 

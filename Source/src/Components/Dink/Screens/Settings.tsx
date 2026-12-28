@@ -7,7 +7,7 @@ import type { Settings } from '../../../Stores/useSettingsStore';
 import type { AccentKey, PaperAccentKey } from '../../../Types/Game';
 import { Paddle } from '../Atoms';
 import { SKINS } from '../skins';
-import { accent, ACCENT_PICKERS, accentInk, FIXED_ACCENTS, T } from '../theme';
+import { accent, ACCENT_PICKERS, accentInk, CONTACT_EMAIL, FIXED_ACCENTS, T } from '../theme';
 import { Card, Label, Screen, Segmented, SiteLinks, TopBar } from '../UiKit';
 import { RememberedPlayers } from './RememberedPlayers';
 import { AccentPicker, ThemePicker } from './ThemePickers';
@@ -147,6 +147,20 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
             A friendlier way to keep score.
           </div>
           <SiteLinks style={{ fontWeight: 700 }} />
+          <div
+            style={{
+              fontFamily: T.body,
+              fontSize: 12.5,
+              color: T.muted,
+              marginTop: 6,
+              overflowWrap: 'anywhere',
+            }}
+          >
+            Questions or problems:{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'inherit' }}>
+              {CONTACT_EMAIL}
+            </a>
+          </div>
         </div>
       </Card>
     </Screen>
