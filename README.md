@@ -14,6 +14,7 @@ Live at [dink.codeoni.com](https://dink.codeoni.com). The story behind it is at 
 - Comes in five court styles (Court, Neon, Glass, Split, Paper). Each one re-skins the whole app.
 - Explains the rules of pickleball in a "How to play" guide.
 - Fills the screen on a phone, and becomes a card with a side rail on a wider screen.
+- Can be added to the home screen, and opens with no signal after one visit.
 
 ## What is here
 
@@ -22,6 +23,9 @@ Live at [dink.codeoni.com](https://dink.codeoni.com). The story behind it is at 
 | `Source/` | The app: React 19, TypeScript, Vite, Zustand. Tailwind v4 is there only for its base reset; styling is inline styles and `dink.css` |
 | `Source/src/Utils/scoringEngine.ts` | The rules of scoring, as a pure function with tests beside it |
 | `Source/src/Components/Dink/` | Every screen, the scoreboard, the court styles and the theme |
+| `Source/src/ServiceWorker/` | The service worker that lets Dink open offline, built to `/sw.js` by `Source/vite.serviceWorker.ts` |
+| `Source/public/` | Files served as they are: icons, web manifest, share image |
+| `Source/art/` | The sources of the icons and the share image |
 | `Source/legacy/index.html` | The original single-file version, kept for reference |
 | `docs/architecture.md` | How the code is organised, and the decisions behind it |
 | `docs/designs/dink-design.md` | The design specification: styles, colours, type, layout, motion |
@@ -67,6 +71,10 @@ npm run build
 
 Set `VITE_BASE_PATH` when building if the app is served from a sub-path instead of the site root (it defaults to `/`).
 
+## Icons and share image
+
+The PNGs in `Source/public/` are screenshots, at the size in their names (32, 180, 192, 512 and 1200x630 for the share image), taken with a headless Chromium browser (`--headless --screenshot --window-size`) of `public/icon.svg`, `art/icon-full.svg` (Apple touch icon), `art/icon-maskable.svg` and `art/share.html`. Show an SVG in a page at the exact size, because browsers enforce a minimum window width.
+
 ## Deploy
 
 Dink runs on Cloudflare Workers as static files. From the repository root, not `Source/`, because the deploy reinstalls `Source/node_modules`:
@@ -76,6 +84,10 @@ npx wrangler deploy
 ```
 
 This runs a clean install and build first, then publishes `Source/dist`. To host your own copy, change `name` and `routes` in `wrangler.jsonc` first.
+
+## Questions or problems
+
+Write to [pasan@dev.codeoni.com](mailto:pasan@dev.codeoni.com).
 
 ## License
 

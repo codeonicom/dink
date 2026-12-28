@@ -22,12 +22,18 @@ The values here are copied from `Source/src/Components/Dink/theme.ts`, `skins.ts
 | Complete | The result, with the winner celebrated, in the style's score type. The last point can be undone from here. A duration over four hours (a match resumed much later) is left out |
 | History | Finished matches, one line per side with the winner ticked and bold. Clearing asks first |
 | Page not found | Any other address: the Dink mark, a link back to the app and the site links, in the Court style |
-| Settings | Court style, accent, animation speed, remembered player names (remove one or all), about (with the site links) |
+| Settings | Court style, accent, animation speed, remembered player names (remove one or all), about (with the site links and the contact address) |
 | How to play | The rules of pickleball, as a screen from Home and a sheet during play |
 
 ## Site links
 
 One group of three links leads back to the CodeOni site, in this order: "by CodeOni" (the home page), "Playground" (codeoni.com/playground) and "About Dink" (Dink's project page). It sits in the desktop rail, at the end of Home, in the Settings about card and on the 404 page, and nowhere else, so the scoring, setup, result, history and rules screens stay uncluttered on a phone. The links use the style's muted text colour and wrap on narrow screens.
+
+## Icon and share image
+
+The app icon is a yellow pickleball (`#FFB300`, the Court style's paddle colour) with dark holes (`#14432C`) on a Court green tile (`#2B764D`) with corners of 20%. The holes flatten towards the edge so that it reads as a ball. The Apple touch and maskable versions fill the whole square. Inside the app the mark is still the paddle.
+
+The share image (1200x630) shows the icon, the name and the description beside a simplified Court scoreboard. Sources are in `Source/art/`.
 
 ## Court styles
 

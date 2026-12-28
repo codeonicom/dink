@@ -18,6 +18,9 @@ export const CODEONI_PLAYGROUND_URL = 'https://codeoni.com/playground';
 /** Where Dink is described: the "About Dink" link points here. */
 export const CODEONI_PROJECT_URL = 'https://codeoni.com/projects/dink';
 
+/** Where questions and problem reports go. */
+export const CONTACT_EMAIL = 'pasan@dev.codeoni.com';
+
 /** Base FLIP duration in ms at the default speed; the scoreboard scales it by 1.45 for court moves. */
 export const FLIP_MS = 460;
 

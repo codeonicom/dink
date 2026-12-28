@@ -5,9 +5,11 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 
 import { App } from './App';
+import { registerServiceWorker } from './ServiceWorker/register';
 import { report } from './Utils/report';
 
 report('visits');
+registerServiceWorker();
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
