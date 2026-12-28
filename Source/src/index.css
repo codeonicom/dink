@@ -1,16 +1,8 @@
 @import 'tailwindcss';
 
-/* Colours the 404 page and the page body still read. */
-:root {
-  --clr-bg: #f0f5ff;
-  --clr-primary: #1b72ef;
-  --clr-text: #1a2744;
-  --clr-muted: #6b7fa3;
-}
-
-/* The page font (the body and the 404 page); Dink's own screens set theirs inline. */
+/* The page font; Dink's own screens set theirs inline. */
 @theme inline {
-  --font-sans: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 /* ── Base ───────────────────────────────────────── */
@@ -29,8 +21,8 @@ body {
 
 body {
   font-family: var(--font-sans);
-  background: var(--clr-bg);
-  color: var(--clr-text);
+  background: var(--app-bg, #e7efe4);
+  color: var(--app-ink, #14181a);
   min-height: 100%;
   overflow-x: hidden;
 }

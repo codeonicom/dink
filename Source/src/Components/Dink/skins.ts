@@ -3,7 +3,10 @@
  * Every style shares the exact same structure (a court fills the screen, two
  * halves with vertically-centred scores, a travelling server paddle, a callout
  * pill at the net). They differ ONLY in skinning, captured here as tokens the
- * Scoreboard reads. Adding a style = adding an entry to SKINS. */
+ * Scoreboard reads. Adding a style = adding an entry to SKINS.
+ *
+ * Long because it is one table of token data for all five styles, kept together
+ * so they can be compared. */
 
 import type { SkinId } from '../../Types/Game';
 import { BRICO, INTER, SERIF } from './theme';
@@ -16,9 +19,14 @@ export const PAPER_GRAIN_URL =
   "<feColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0 0.1  0 0 0 0.5 0'/></filter>" +
   "<rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>\")";
 
-/* Court View follows the live --accent var so it tracks the app theme. */
-const ACCENT = 'var(--accent, #2E7D52)';
-const ACCENT_DEEP = 'color-mix(in oklab, var(--accent, #2E7D52) 84%, #000)';
+/* Court View follows the live --accent var so it tracks the app theme. The court
+ * is shaded so that both scores stay readable on it in sunlight. */
+const ACCENT = 'var(--accent, #2B764D)';
+const shade = (percent: number) => `color-mix(in oklab, ${ACCENT} ${percent}%, #000)`;
+const ACCENT_COURT = shade(75);
+const ACCENT_DEEP = shade(65);
+const ACCENT_EDGE = shade(55);
+const ACCENT_PALE = `color-mix(in oklab, ${ACCENT} 40%, #fff)`;
 
 interface SkinHeader {
   text: string;
@@ -54,7 +62,6 @@ interface SkinScore {
   sizeD: number;
   servColor: string;
   dimColor: string;
-  dimOpacity: number;
   shadowServ: string;
   shadowDim: string;
   letter: string;
@@ -138,6 +145,8 @@ export interface Skin {
   accent: string;
   accentInk: string;
   overlayInk: string;
+  /** Focus ring drawn inside a court half. */
+  courtRing: string;
   padding: string;
 }
 
@@ -146,7 +155,7 @@ export const SKINS: Record<SkinId, Skin> = {
   court: {
     id: 'court',
     label: 'Court',
-    swatch: 'linear-gradient(135deg, #2E7D52 0%, #2A7048 100%)',
+    swatch: 'linear-gradient(135deg, #2B764D 0%, #2A7048 100%)',
     screenBg: '#DEE9DD',
     fontFamily: BRICO,
     header: {
@@ -160,10 +169,16 @@ export const SKINS: Record<SkinId, Skin> = {
     footer: { color: '#4F5A52', font: BRICO, italic: false },
     court: {
       bg:
-        'linear-gradient(180deg, ' + ACCENT + ' 0%, ' + ACCENT_DEEP + ' 50%, ' + ACCENT + ' 100%)',
+        'linear-gradient(180deg, ' +
+        ACCENT_COURT +
+        ' 0%, ' +
+        ACCENT_DEEP +
+        ' 50%, ' +
+        ACCENT_COURT +
+        ' 100%)',
       radius: 22,
       backdropFilter: 'none',
-      shadow: 'inset 0 0 0 8px ' + ACCENT_DEEP + ', 0 8px 22px rgba(0,0,0,.15)',
+      shadow: 'inset 0 0 0 8px ' + ACCENT_EDGE + ', 0 8px 22px rgba(0,0,0,.15)',
       surface: 'rgba(255,255,255,.4)',
     },
     lines: {
@@ -178,8 +193,7 @@ export const SKINS: Record<SkinId, Skin> = {
       size: 132,
       sizeD: 116,
       servColor: '#fff',
-      dimColor: 'rgba(255,255,255,.42)',
-      dimOpacity: 1,
+      dimColor: ACCENT_PALE,
       shadowServ: '0 2px 0 rgba(0,0,0,.15)',
       shadowDim: 'none',
       letter: '0',
@@ -230,7 +244,8 @@ export const SKINS: Record<SkinId, Skin> = {
     fx: { point: '#FFB300', ripple: 'rgba(255,255,255,.75)' },
     accent: '#FFB300',
     accentInk: '#14181A',
-    overlayInk: '#14181A',
+    overlayInk: '#fff',
+    courtRing: '#fff',
     padding: '16px 0',
   },
 
@@ -250,7 +265,7 @@ export const SKINS: Record<SkinId, Skin> = {
       filledInk: '#0A0B0E',
       btnShadow: '0 0 18px rgba(166,255,0,.35)',
     },
-    footer: { color: 'rgba(255,255,255,.4)', font: INTER, italic: false },
+    footer: { color: 'rgba(255,255,255,.6)', font: INTER, italic: false },
     court: {
       bg: '#1A1F28',
       radius: 22,
@@ -271,8 +286,7 @@ export const SKINS: Record<SkinId, Skin> = {
       size: 140,
       sizeD: 124,
       servColor: '#A6FF00',
-      dimColor: 'rgba(255,255,255,.18)',
-      dimOpacity: 1,
+      dimColor: '#8A8F99',
       shadowServ: '0 0 40px rgba(166,255,0,.5)',
       shadowDim: 'none',
       letter: '0',
@@ -325,6 +339,7 @@ export const SKINS: Record<SkinId, Skin> = {
     accent: '#A6FF00',
     accentInk: '#0A0B0E',
     overlayInk: '#A6FF00',
+    courtRing: '#A6FF00',
     padding: '16px 0',
   },
 
@@ -344,9 +359,9 @@ export const SKINS: Record<SkinId, Skin> = {
       filledInk: '#fff',
       btnShadow: '0 6px 18px rgba(0,0,0,.25)',
     },
-    footer: { color: 'rgba(255,255,255,.65)', font: INTER, italic: false },
+    footer: { color: '#fff', font: INTER, italic: false },
     court: {
-      bg: 'rgba(10,5,35,.32)',
+      bg: 'rgba(10,5,35,.5)',
       radius: 28,
       backdropFilter: 'blur(24px) saturate(160%)',
       border: '1px solid rgba(255,255,255,.18)',
@@ -365,8 +380,7 @@ export const SKINS: Record<SkinId, Skin> = {
       size: 130,
       sizeD: 116,
       servColor: '#fff',
-      dimColor: 'rgba(255,255,255,.38)',
-      dimOpacity: 1,
+      dimColor: '#C9A9D6',
       shadowServ: '0 4px 28px rgba(0,0,0,.45)',
       shadowDim: '0 2px 10px rgba(0,0,0,.25)',
       letter: '0',
@@ -418,6 +432,7 @@ export const SKINS: Record<SkinId, Skin> = {
     accent: '#fff',
     accentInk: '#1A0B3D',
     overlayInk: '#fff',
+    courtRing: '#fff',
     padding: '16px 0',
   },
 
@@ -437,9 +452,9 @@ export const SKINS: Record<SkinId, Skin> = {
       filledInk: '#0B5752',
       btnShadow: '0 2px 0 rgba(0,0,0,.2)',
     },
-    footer: { color: 'rgba(255,255,255,.5)', font: INTER, italic: false },
+    footer: { color: 'rgba(255,255,255,.72)', font: INTER, italic: false },
     court: {
-      bg: 'linear-gradient(180deg, #0E766E 0%, #0B5752 50%, #0E766E 100%)',
+      bg: 'linear-gradient(180deg, #0A544E 0%, #084A45 50%, #0A544E 100%)',
       radius: 22,
       backdropFilter: 'none',
       shadow: 'inset 0 0 0 6px #073E3A, 0 8px 22px rgba(0,0,0,.25)',
@@ -457,8 +472,7 @@ export const SKINS: Record<SkinId, Skin> = {
       size: 140,
       sizeD: 124,
       servColor: '#FFD43B',
-      dimColor: 'rgba(255,255,255,.28)',
-      dimOpacity: 1,
+      dimColor: '#A9C6C2',
       shadowServ: '0 2px 0 rgba(0,0,0,.2)',
       shadowDim: 'none',
       letter: '-0.02em',
@@ -510,6 +524,7 @@ export const SKINS: Record<SkinId, Skin> = {
     accent: '#FFD43B',
     accentInk: '#0B5752',
     overlayInk: '#FFD43B',
+    courtRing: '#FFD43B',
     padding: '16px 0',
   },
 
@@ -535,7 +550,7 @@ export const SKINS: Record<SkinId, Skin> = {
       filledInk: '#FBF6EA',
       btnShadow: '0 2px 0 rgba(74,64,52,.18)',
     },
-    footer: { color: '#6B5F4E', font: SERIF, italic: true },
+    footer: { color: '#5C5143', font: SERIF, italic: true },
     court: {
       bg: 'rgba(251,246,234,.4)',
       radius: 8,
@@ -556,8 +571,7 @@ export const SKINS: Record<SkinId, Skin> = {
       size: 122,
       sizeD: 110,
       servColor: '#2A2520',
-      dimColor: '#6B5F4E',
-      dimOpacity: 0.5,
+      dimColor: '#756956',
       shadowServ: 'none',
       shadowDim: 'none',
       letter: '-0.04em',
@@ -608,7 +622,8 @@ export const SKINS: Record<SkinId, Skin> = {
     fx: { point: 'var(--accent, #9C4A2A)', ripple: 'rgba(74,64,52,.32)' },
     accent: 'var(--accent, #9C4A2A)',
     accentInk: 'var(--accent-ink, #FBF6EA)',
-    overlayInk: 'var(--accent, #9C4A2A)',
+    overlayInk: '#FBF6EA',
+    courtRing: '#2A2520',
     padding: '18px 0',
   },
 };

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { MatchRecord } from '../../Types/Game';
-import { fmtDate, fmtDur, recName } from './format';
+import { fmtDate, fmtDur, MAX_SHOWN_DURATION_MS, recName } from './format';
 
 describe('fmtDur', () => {
   it('shows at least one minute', () => {
@@ -18,6 +18,11 @@ describe('fmtDur', () => {
   it('switches to hours and minutes from sixty minutes', () => {
     expect(fmtDur(60 * 60_000)).toBe('1h 0m');
     expect(fmtDur(125 * 60_000)).toBe('2h 5m');
+  });
+
+  it('shows nothing for a match left open far longer than a game lasts', () => {
+    expect(fmtDur(MAX_SHOWN_DURATION_MS)).toBe('4h 0m');
+    expect(fmtDur(MAX_SHOWN_DURATION_MS + 1)).toBeNull();
   });
 });
 

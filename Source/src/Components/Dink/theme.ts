@@ -2,8 +2,10 @@
  * themes, per-Court-Style app themes, and motion speeds.
  *
  * The Court Style IS the theme: it re-skins the whole app, not just the board.
- * `DinkApp` writes the chosen style's tokens to `--app-*` / `--accent` CSS vars;
+ * `useAppTheme` writes the chosen style's tokens to `--app-*` / `--accent` CSS vars;
  * `T` reads them back (with fallbacks) so every screen re-themes live. */
+
+import type { CSSProperties } from 'react';
 
 import type { AccentKey, PaperAccentKey, SkinId } from '../../Types/Game';
 
@@ -29,19 +31,59 @@ export const SERIF = '"Fraunces", Georgia, serif';
 /** App-shell UI tokens — CSS-var-backed so the whole app re-themes per style. */
 export const T = {
   bg: 'var(--app-bg, #E7EFE4)',
+  /** The background as one colour (Glass's is a gradient), for `box-shadow`. */
+  bgSolid: 'var(--app-bar, #E7EFE4)',
   card: 'var(--app-card, #FFFFFF)',
   ink: 'var(--app-ink, #14181A)',
   muted: 'var(--app-muted, #5A6065)',
   line: 'var(--app-line, rgba(20,24,26,.10))',
   soft: 'var(--app-soft, #F1F5EE)',
   celebrate: 'var(--app-celebrate, #14181A)',
+  /** Edge of a control: at least 3:1 on every style's background. */
+  edge: 'color-mix(in srgb, var(--app-ink, #14181A) 65%, transparent)',
+  /** Opaque form of the card colour, for menus and dialogs that cover content. */
+  surface:
+    'linear-gradient(var(--app-card, #FFFFFF), var(--app-card, #FFFFFF)), var(--app-celebrate, #14181A)',
+  /** The accent, lightened to read on the dark result screen. */
+  highlight: 'color-mix(in srgb, var(--accent, #2B764D) 40%, #fff)',
   display: BRICO,
   body: INTER,
 } as const;
 
 /** Live accent, read from the CSS var so it updates instantly with the theme. */
-export const accent = 'var(--accent, #2E7D52)';
+export const accent = 'var(--accent, #2B764D)';
 export const accentInk = 'var(--accent-ink, #fff)';
+
+/** Smallest comfortable touch target, in px. */
+export const HIT_SIZE = 44;
+
+/** The surface of a card. */
+export const CARD_STYLE: CSSProperties = {
+  background: T.card,
+  borderRadius: 20,
+  border: `1px solid ${T.line}`,
+  backdropFilter: 'var(--app-card-blur, none)',
+  WebkitBackdropFilter: 'var(--app-card-blur, none)',
+  boxShadow: '0 2px 0 rgba(20,24,26,.04)',
+};
+
+/** Round, transparent icon-button chrome (back chevron, settings gear, …). */
+export const chrome = (color: string): CSSProperties => ({
+  width: HIT_SIZE,
+  height: HIT_SIZE,
+  flexShrink: 0,
+  borderRadius: 999,
+  background: 'transparent',
+  border: 0,
+  color,
+  fontSize: 22,
+  fontWeight: 700,
+  lineHeight: 1,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  cursor: 'pointer',
+});
 
 export interface Palette {
   c: string;
@@ -51,8 +93,8 @@ export interface Palette {
 
 /** Court-style accents (the sporty four). */
 export const PALETTES: Record<AccentKey, Palette> = {
-  green: { c: '#2E7D52', ink: '#ffffff', label: 'Court' },
-  clay: { c: '#BE4B2B', ink: '#ffffff', label: 'Clay' },
+  green: { c: '#2B764D', ink: '#ffffff', label: 'Court' },
+  clay: { c: '#B44727', ink: '#ffffff', label: 'Clay' },
   grape: { c: '#6B4FB0', ink: '#ffffff', label: 'Grape' },
   ocean: { c: '#1F6F8B', ink: '#ffffff', label: 'Ocean' },
 };
@@ -88,6 +130,8 @@ export interface AppTheme {
   frame: string;
   celebrate: string;
   blur: string;
+  /** The background as one solid colour: the browser's bar (`theme-color`) and `T.bgSolid`. */
+  bar: string;
 }
 
 /** App-shell theme per Court Style — drives the whole UI, not just the board. */
@@ -102,6 +146,7 @@ export const APP_THEMES: Record<SkinId, AppTheme> = {
     frame: '#DBDDD7',
     celebrate: '#14181A',
     blur: 'none',
+    bar: '#E7EFE4',
   },
   broadcast: {
     bg: '#0A0B0E',
@@ -113,17 +158,19 @@ export const APP_THEMES: Record<SkinId, AppTheme> = {
     frame: '#000000',
     celebrate: '#0A0B0E',
     blur: 'none',
+    bar: '#0A0B0E',
   },
   glass: {
     bg: 'linear-gradient(160deg,#1A0B3D 0%,#3D1170 32%,#7C1D6F 62%,#B83270 100%)',
     card: 'rgba(20,9,46,.46)',
     ink: '#FFFFFF',
-    muted: 'rgba(255,255,255,.72)',
+    muted: 'rgba(255,255,255,.86)',
     line: 'rgba(255,255,255,.20)',
-    soft: 'rgba(255,255,255,.10)',
+    soft: 'rgba(20,9,46,.22)',
     frame: '#160A33',
     celebrate: '#1A0B3D',
     blur: 'blur(18px) saturate(150%)',
+    bar: '#1A0B3D',
   },
   split: {
     bg: '#073E3A',
@@ -135,6 +182,7 @@ export const APP_THEMES: Record<SkinId, AppTheme> = {
     frame: '#052E2B',
     celebrate: '#073E3A',
     blur: 'blur(14px) saturate(140%)',
+    bar: '#073E3A',
   },
   paper: {
     bg: '#F1EADB',
@@ -146,6 +194,7 @@ export const APP_THEMES: Record<SkinId, AppTheme> = {
     frame: '#E3D9C3',
     celebrate: '#2A2520',
     blur: 'none',
+    bar: '#F1EADB',
   },
 };
 

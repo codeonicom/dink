@@ -10,7 +10,7 @@
  *  • useAnnounce()     transient serve-change banner.
  *  • ServerTokenLayer  places the single travelling server paddle in the correct
  *                      court quadrant; FLIP glides it on change.
- *  • handleTap         court tap → ripple + (point ⇒ +1 | side-out ⇒ travel). */
+ *  • useRallyTap()     court tap → ripple + (point ⇒ +1 | side-out ⇒ travel). */
 
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -69,6 +69,15 @@ export function useFlipper({ duration = FLIP_MS, easing = 'cubic-bezier(.4,0,.18
 }
 
 /* ── Tap feedback (ripple + "+1") ──────────────────────────────────────── */
+/* Durations at the default speed, in ms; the animation-speed setting scales them. */
+const RIPPLE_MS = 700;
+const PIP_MS = 1200;
+const BANNER_MS = 2200;
+/** An effect is removed this long after its animation ends. */
+const FX_LINGER_MS = 150;
+/** A second tap on the same half within this time is a double tap, not a rally. */
+export const TAP_REPEAT_MS = 400;
+
 let fxSeq = 0;
 interface FxItem {
   id: number;
@@ -80,7 +89,7 @@ interface FxItem {
   ttl: number;
 }
 
-export function useCourtFx() {
+export function useCourtFx(speed = 1) {
   const [items, setItems] = useState<FxItem[]>([]);
   const add = (it: Omit<FxItem, 'id'>) => {
     const id = ++fxSeq;
@@ -90,12 +99,14 @@ export function useCourtFx() {
 
   return {
     items,
-    ripple: (x: number, y: number, color: string) => add({ type: 'ripple', x, y, color, ttl: 850 }),
-    point: (team: TeamIdx, color: string) => add({ type: 'point', team, color, ttl: 1350 }),
+    ripple: (x: number, y: number, color: string) =>
+      add({ type: 'ripple', x, y, color, ttl: RIPPLE_MS * speed + FX_LINGER_MS }),
+    point: (team: TeamIdx, color: string) =>
+      add({ type: 'point', team, color, ttl: PIP_MS * speed + FX_LINGER_MS }),
   };
 }
 
-export function CourtFxLayer({ items }: { items: FxItem[] }) {
+export function CourtFxLayer({ items, speed = 1 }: { items: FxItem[]; speed?: number }) {
   return (
     <div
       aria-hidden="true"
@@ -111,6 +122,7 @@ export function CourtFxLayer({ items }: { items: FxItem[] }) {
         it.type === 'ripple' ? (
           <span
             key={it.id}
+            className="dink-ripple"
             style={{
               position: 'absolute',
               left: it.x,
@@ -121,7 +133,7 @@ export function CourtFxLayer({ items }: { items: FxItem[] }) {
               marginTop: -66,
               borderRadius: '50%',
               border: `2px solid ${it.color}`,
-              animation: 'fxRipple .7s ease-out forwards',
+              animation: `fxRipple ${Math.round(RIPPLE_MS * speed)}ms ease-out forwards`,
             }}
           />
         ) : (
@@ -130,15 +142,17 @@ export function CourtFxLayer({ items }: { items: FxItem[] }) {
             style={
               {
                 position: 'absolute',
-                left: '50%',
-                [it.team === 1 ? 'top' : 'bottom']: '22%',
+                // Beside the digit, so "+1" is never read as part of the score.
+                left: '85%',
+                [it.team === 1 ? 'top' : 'bottom']: '20%',
+                transform: 'translateX(-50%)',
                 fontFamily: '"Bricolage Grotesque", system-ui',
-                fontSize: 58,
+                fontSize: 'min(48px, 12cqw)',
                 fontWeight: 800,
                 lineHeight: 1,
                 color: it.color,
                 textShadow: '0 3px 14px rgba(0,0,0,.3)',
-                animation: 'fxPipUp 1.2s cubic-bezier(.32,.72,.26,1) forwards',
+                animation: `fxPipUp ${Math.round(PIP_MS * speed)}ms cubic-bezier(.32,.72,.26,1) forwards`,
               } as CSSProperties
             }
           >
@@ -185,11 +199,11 @@ interface AnnounceItem {
   team: TeamIdx;
   key: number;
 }
-export function useAnnounce() {
+export function useAnnounce(speed = 1) {
   const [item, setItem] = useState<AnnounceItem | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const show = (data: { title: string; body: string; team: TeamIdx }, ttl = 2200) => {
+  const show = (data: { title: string; body: string; team: TeamIdx }, ttl = BANNER_MS * speed) => {
     clearTimeout(timer.current);
     setItem({ ...data, key: ++fxSeq });
     timer.current = setTimeout(() => setItem(null), ttl);
@@ -206,9 +220,14 @@ interface AnnounceColors {
 export function AnnounceLayer({
   item,
   colors,
+  speed = 1,
+  hidden = false,
 }: {
   item: AnnounceItem | null;
   colors: AnnounceColors;
+  speed?: number;
+  /** Out of the way while the serving panel is open. */
+  hidden?: boolean;
 }) {
   if (!item) return null;
   // Sit in the gap between the centre callout and that side's big score,
@@ -218,23 +237,24 @@ export function AnnounceLayer({
   return (
     <div
       aria-hidden="true"
+      className="dink-banner"
       style={{
         position: 'absolute',
         left: 0,
         right: 0,
-        top,
+        top: `var(--banner-top, ${top})`,
         transform: 'translateY(-50%)',
         display: 'flex',
         justifyContent: 'center',
         pointerEvents: 'none',
         zIndex: 7,
+        visibility: hidden ? 'hidden' : 'visible',
       }}
     >
       <div
         key={item.key}
-        role="status"
         style={{
-          animation: 'fxAnnounce 2.2s cubic-bezier(.3,.9,.3,1) forwards',
+          animation: `fxAnnounce ${Math.round(BANNER_MS * speed)}ms cubic-bezier(.3,.9,.3,1) forwards`,
           background: colors.bg,
           borderRadius: 999,
           padding: '7px 18px 8px',
@@ -247,7 +267,7 @@ export function AnnounceLayer({
         <div
           style={{
             fontFamily: '"Bricolage Grotesque", system-ui',
-            fontSize: 10,
+            fontSize: 11,
             fontWeight: 800,
             letterSpacing: '.16em',
             textTransform: 'uppercase',
@@ -259,12 +279,12 @@ export function AnnounceLayer({
         <div
           style={{
             fontFamily: '"Bricolage Grotesque", system-ui',
-            fontSize: 18,
+            fontSize: 'var(--banner-size, 18px)',
             fontWeight: 800,
             color: colors.fg,
             lineHeight: 1.12,
             marginTop: 1,
-            whiteSpace: 'nowrap',
+            overflowWrap: 'anywhere',
           }}
         >
           {item.body}
@@ -290,8 +310,12 @@ export function ServerTokenLayer({
   children,
 }: ServerTokenLayerProps) {
   const cell = (t: TeamIdx, right: boolean) => (
-    <div style={{ display: 'flex', justifyContent: 'center' }}>
-      {team === t && cellRight === right ? <div ref={flipRef}>{children}</div> : null}
+    <div style={{ display: 'flex', justifyContent: 'center', minWidth: 0 }}>
+      {team === t && cellRight === right ? (
+        <div ref={flipRef} style={{ width: '100%', minWidth: 0 }}>
+          {children}
+        </div>
+      ) : null}
     </div>
   );
 
@@ -311,7 +335,7 @@ export function ServerTokenLayer({
         style={{
           flex: 1,
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
           alignItems: 'start',
         }}
       >
@@ -322,7 +346,7 @@ export function ServerTokenLayer({
         style={{
           flex: 1,
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)',
           alignItems: 'end',
         }}
       >
@@ -336,13 +360,24 @@ export function ServerTokenLayer({
 /* ── Court tap handlers ────────────────────────────────────────────────── */
 type Fx = ReturnType<typeof useCourtFx>;
 
-export function handleTap(e: React.MouseEvent, m: MatchView, fx: Fx, colors: SkinFxColors) {
-  const r = e.currentTarget.getBoundingClientRect();
-  const x = e.clientX - r.left;
-  const y = e.clientY - r.top;
-  const winner: TeamIdx = y < r.height / 2 ? 1 : 0;
-  const serverTeam = m.mode === 'singles' ? m.server : m.serverD.team;
-  fx.ripple(x, y, colors.ripple);
-  if (winner === serverTeam) fx.point(winner, colors.point);
-  m.award(winner);
+/** A tap (or Enter / Space) on a half: ripple, "+1" if the server won, then score.
+ * A repeat on the same half within `TAP_REPEAT_MS` is ignored. */
+export function useRallyTap(m: MatchView, fx: Fx, colors: SkinFxColors) {
+  const last = useRef<{ team: TeamIdx; at: number } | null>(null);
+
+  return (e: React.MouseEvent<HTMLButtonElement>, team: TeamIdx) => {
+    const at = Date.now();
+    if (last.current?.team === team && at - last.current.at < TAP_REPEAT_MS) return;
+    last.current = { team, at };
+
+    const half = e.currentTarget.getBoundingClientRect();
+    const court = e.currentTarget.parentElement!.getBoundingClientRect();
+    // A keyboard press has no position: ripple from the middle of the half.
+    const x = e.detail ? e.clientX - court.left : half.width / 2;
+    const y = e.detail ? e.clientY - court.top : half.top - court.top + half.height / 2;
+    const serverTeam = m.mode === 'singles' ? m.server : m.serverD.team;
+    fx.ripple(x, y, colors.ripple);
+    if (team === serverTeam) fx.point(team, colors.point);
+    m.award(team);
+  };
 }

@@ -9,7 +9,8 @@ Live at [dink.codeoni.com](https://dink.codeoni.com). The story behind it is at 
 - Scores singles and doubles, to 11, 15 or 21, with or without win-by-two.
 - Follows the serving rules: side-outs, the second server in doubles, the 0-0-2 start, and which side each player stands on.
 - Undoes any point.
-- Keeps a history of finished matches and remembers player names, in the browser. There is no account.
+- Keeps the screen awake during a match, and brings an unfinished match back after a reload.
+- Keeps a history of finished matches and remembers player names, in the browser. Names can be removed in Settings. There is no account.
 - Comes in five court styles (Court, Neon, Glass, Split, Paper). Each one re-skins the whole app.
 - Explains the rules of pickleball in a "How to play" guide.
 - Fills the screen on a phone, and becomes a card with a side rail on a wider screen.
