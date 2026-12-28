@@ -13,7 +13,7 @@ It began as a single HTML file (kept at `Source/legacy/index.html`), was ported 
 - **Language:** TypeScript 5.9, React 19
 - **Build:** Vite 7
 - **Styling:** inline styles fed by theme tokens (CSS variables), plus `dink.css`. Tailwind v4 (through `@tailwindcss/vite`) is present only for its base reset; no component uses Tailwind classes
-- **State:** Zustand 5. `useMatchStore` (live match and snapshot undo), `useSettingsStore` (saved theme, accent and defaults), `useHistoryStore` (saved match history and player list)
+- **State:** Zustand 5, all three stores saved in localStorage. `useMatchStore` (live match, snapshot undo, result), `useSettingsStore` (theme, accent and defaults), `useHistoryStore` (match history and player list)
 - **Routing:** react-router 7
 - **Data:** none yet. The app keeps everything in the browser. A data-fetching library will be added when the backend is built (see `docs/designs/supabase-backend.md`)
 - **Testing:** Vitest 4, Testing Library, jsdom
@@ -29,24 +29,35 @@ src/
   main.tsx                      - entry, BrowserRouter
   Components/
     Dink/                       - the whole Dink app (token-driven inline styles)
-      DinkApp.tsx               - shell: which screen is showing, per-style theming, match lifecycle
+      DinkApp.tsx               - shell: which screen is showing, match lifecycle
       theme.ts                  - tokens: T (backed by CSS variables), palettes, fixed accents,
                                   APP_THEMES, resolveAccent, SPEEDS, fonts
       skins.ts                  - the five court-style token maps and SKIN_ORDER
       dink.css                  - keyframes, pseudo-class rules, the responsive frame
       format.ts                 - display formatters: fmtDate, fmtDur, recName
-      Atoms.tsx / UiKit.tsx / Autocomplete.tsx   - shared UI kit and the responsive AppFrame
+      Atoms.tsx / UiKit.tsx / Autocomplete.tsx   - shared UI kit
+      Icons.tsx / Frame.tsx     - icons; the responsive AppFrame and the site links
+      ConfirmPrompt.tsx / radioKeys.ts - confirmation dialog; arrow keys for radio groups
       anim.tsx                  - FLIP motion, +1 pips, ripple, announce banner, paddle token
-      Scoreboard.tsx / Overlays.tsx              - the court board, win and confirm overlays
-      Rules.tsx                 - "How to play": RulesScreen and RulesSheet
-      Screens/                  - Home, Setup, Play, Complete, History, Settings, MatchRow
+      Scoreboard.tsx / Overlays.tsx              - the play screen; win overlay and dialog shell
+      Board/                    - pieces of the play screen: header, court, players, bottom bar, dialogs
+      Rules.tsx                 - "How to play": RulesScreen and RulesSheet (text in rulesContent.tsx,
+                                  diagram in ServeDiagram.tsx)
+      Screens/                  - Home, Setup, Play, Complete, History, Settings, and the parts
+                                  they use: MatchRow, ResumeCard, RememberedPlayers, ThemePickers
   Pages/                        - NotFound
   Stores/                       - useMatchStore, useSettingsStore, useHistoryStore
-  Hooks/                        - useDocumentTitle
+    matchSnapshot.ts            - what of the live match is saved, and the check on loading it
+    safeStorage.ts              - the localStorage all three stores use, which never throws
+  Hooks/                        - useScreenHistory (back button), useWakeLock, useAppTheme,
+                                  useDocumentTitle, useModal (dialog focus and Escape)
   Utils/
     scoringEngine.ts            - pure match engine (freshState, award, winnerOf)
     scoringEngine.test.ts       - its unit tests
+    scoringRules.test.ts        - whole games scripted from the official serving rules
     courtView.ts                - pure helpers that turn match state into what the court shows
+    wording.ts                  - "You serve", "Sam serves", "Sam & Theo serve"
+    graphemes.ts                - cutting names and taking initials without splitting an emoji
     roster.ts                   - pure helpers for the player list (autocomplete)
     report.ts                   - the anonymous visit and finished-match totals sent from the live copy
   Types/Game.ts                 - match model, record, roster, skin and accent types
@@ -56,12 +67,18 @@ legacy/index.html               - the original single-file app, kept for referen
 ## Decisions
 
 - **Scoring is a pure function.** Every score change goes through `src/Utils/scoringEngine.ts`. It uses no `Date`, no `localStorage` and no mutation. `useMatchStore` calls it and stores the result; `courtView.ts` derives what is displayed. The tests sit beside the engine and must stay green.
-- **Undo is a stack of snapshots.** `useMatchStore` pushes the previous state before every point. Undo pops it. Do not build inverse operations.
+- **Undo is a stack of snapshots.** `useMatchStore` pushes the previous state before every rally, keeping the last `UNDO_LIMIT`. Undo pops it. Do not build inverse operations. A rename is not a rally: `setName` rewrites the names in the whole stack.
+- **A side-out serves from the right court.** Partners swap only when their own team scores, so the player standing on the right is already the correct server 1. Do not derive the server from the score.
+- **The live match survives a reload.** `useMatchStore` is saved, and an unfinished match reopens on the court. Saved data that does not pass `restoreSnapshot` is discarded.
+- **Storage may refuse.** All three stores persist through `safeStorage`, which swallows write errors (storage full or blocked). The app carries on from memory; what was not written is lost on reload.
+- **Progress comes from the match, not the undo stack.** `selectHasProgress` is true once a rally has been played (`state.event` is set), even if the stack is used up or lost. An unfinished match without progress is dropped on arriving Home, by any route.
+- **A won match is saved at once.** The store adds it to history on the winning point and removes it if that point is undone. Screens never save results themselves.
+- **Undoing a win restores history exactly.** `useHistoryStore` holds one match more than the `HISTORY_LIMIT` that is shown, and records what the newest match added to the player list, so removing it takes both back.
 - **Court styles are token maps, not separate components.** One `Scoreboard` renders all five styles by reading a token object from `skins.ts`. To add a style, add an entry to `SKINS` and `SKIN_ORDER`, a `SkinId` in `Types/Game.ts`, and an `APP_THEMES` entry. Do not fork the component.
-- **The court style themes the whole app.** `DinkApp` writes the chosen style's `APP_THEMES` tokens to `--app-*` CSS variables, and the resolved accent to `--accent` and `--accent-ink`. The `T` tokens read those variables, so every screen changes at once.
+- **The court style themes the whole app.** `useAppTheme` writes the chosen style's `APP_THEMES` tokens to `--app-*` CSS variables, the resolved accent to `--accent` and `--accent-ink`, and the style's `bar` colour to the `theme-color` meta tag. The `T` tokens read those variables, so every screen changes at once.
 - **Dink components use inline styles fed by tokens.** One component has to render five themes exactly, so styles are objects built from `theme.ts` and `skins.ts`. `dink.css` holds only what inline styles cannot express: keyframes, pseudo-classes and media queries. Do not convert these to per-component CSS files.
 - **The frame is responsive.** `AppFrame` and `dink.css`: full screen on a phone; a centred raised card from 768px; a brand rail beside the app from 1024px. The screens themselves are the same at every size.
-- **Screens are state, not routes.** `DinkApp` keeps the current screen in state. The router only separates the app from the 404 page.
+- **Screens are state, not routes.** `useScreenHistory` keeps the current screen in state and mirrors it in browser history, so the back button moves between screens without changing the address. During a match, `useBackGuard` lets the court ask before leaving. After a reload the app stays on the screen it was on (an unfinished match opens on the court, or on Settings if that was open over it), and the history is unwound if it ends up Home. The router only separates the app from the 404 page.
 - **The rules guide is part of the app.** `Rules.tsx` exports a full screen (from Home) and a sheet (from the `?` during a match). Both follow the theme.
 - **Folders are PascalCase.** `Components/`, `Stores/`, `Utils/` and so on.
 

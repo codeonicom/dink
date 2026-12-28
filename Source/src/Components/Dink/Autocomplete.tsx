@@ -5,14 +5,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useHistoryStore } from '../../Stores/useHistoryStore';
+import { clipText, initialOf } from '../../Utils/graphemes';
 import { rosterSuggestions } from '../../Utils/roster';
 import { accent, NAME_MAX_LENGTH, T } from './theme';
+
+/** Anything under 16px makes iOS zoom the page on focus. */
+const INPUT_FONT_SIZE = 16;
 
 interface AutocompleteFieldProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   exclude?: string[];
+  /** Accessible name of the field. */
+  label: string;
 }
 
 export function AutocompleteField({
@@ -20,6 +26,7 @@ export function AutocompleteField({
   onChange,
   placeholder,
   exclude,
+  label,
 }: AutocompleteFieldProps) {
   const roster = useHistoryStore((s) => s.roster);
   const [open, setOpen] = useState(false);
@@ -73,10 +80,11 @@ export function AutocompleteField({
         value={value}
         autoComplete="off"
         spellCheck={false}
-        className="ex-edit-name"
+        className="ex-edit-name dink-field"
+        aria-label={label}
         placeholder={placeholder}
         onChange={(e) => {
-          onChange(e.target.value.slice(0, NAME_MAX_LENGTH));
+          onChange(clipText(e.target.value, NAME_MAX_LENGTH));
           setOpen(true);
         }}
         onFocus={() => setOpen(true)}
@@ -84,12 +92,12 @@ export function AutocompleteField({
         onKeyDown={onKey}
         style={{
           width: '100%',
-          border: `1.5px solid ${T.line}`,
+          border: `1.5px solid ${T.edge}`,
           borderRadius: 13,
           padding: '13px 14px',
           fontFamily: T.display,
           fontWeight: 700,
-          fontSize: 15.5,
+          fontSize: INPUT_FONT_SIZE,
           color: T.ink,
           background: T.card,
           outline: 'none',
@@ -104,8 +112,8 @@ export function AutocompleteField({
             left: 0,
             right: 0,
             zIndex: 30,
-            background: T.card,
-            border: `1px solid ${T.line}`,
+            background: T.surface,
+            border: `1px solid ${T.edge}`,
             borderRadius: 13,
             boxShadow: '0 14px 32px rgba(20,24,26,.18)',
             overflow: 'hidden',
@@ -170,7 +178,7 @@ export function AutocompleteField({
                   color: accent,
                 }}
               >
-                {(name.trim()[0] || '·').toUpperCase()}
+                {initialOf(name)}
               </span>
               <span
                 style={{

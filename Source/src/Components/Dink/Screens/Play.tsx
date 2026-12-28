@@ -1,5 +1,6 @@
 /* Play.tsx — thin live-match screen: reads the match view, renders the board. */
 
+import { useWakeLock } from '../../../Hooks/useWakeLock';
 import { useMatchView } from '../../../Stores/useMatchStore';
 import { Scoreboard } from '../Scoreboard';
 import type { Skin } from '../skins';
@@ -10,9 +11,18 @@ interface PlayScreenProps {
   onExit: () => void;
   onNewMatch: () => void;
   onFinish: () => void;
+  onSettings: () => void;
 }
-export function PlayScreen({ skin, flipMs, onExit, onNewMatch, onFinish }: PlayScreenProps) {
+export function PlayScreen({
+  skin,
+  flipMs,
+  onExit,
+  onNewMatch,
+  onFinish,
+  onSettings,
+}: PlayScreenProps) {
   const m = useMatchView();
+  useWakeLock(m != null && !m.isOver);
   if (!m) return null;
 
   return (
@@ -23,6 +33,7 @@ export function PlayScreen({ skin, flipMs, onExit, onNewMatch, onFinish }: PlayS
       onExit={onExit}
       onNewMatch={onNewMatch}
       onFinish={onFinish}
+      onSettings={onSettings}
     />
   );
 }

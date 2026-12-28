@@ -48,6 +48,9 @@ export interface MatchConfig {
   names: MatchNames;
   target: Target;
   winByTwo: boolean;
+  /** Team that serves first (0 = bottom half); the bottom team when omitted. In
+   * doubles its right-court player (the first name) serves at 0-0-2. */
+  servesFirst?: TeamIdx;
 }
 
 /** The pure, snapshot-able core of a live match. Timestamps live in the store. */
@@ -56,6 +59,8 @@ export interface MatchState {
   names: MatchNames;
   target: Target;
   winByTwo: boolean;
+  /** Team that served first, kept so a rematch starts the same way. */
+  servesFirst: TeamIdx;
   score: [number, number];
   /** Singles server (0 | 1). */
   server: TeamIdx;

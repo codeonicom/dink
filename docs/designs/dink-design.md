@@ -7,7 +7,7 @@ The values here are copied from `Source/src/Components/Dink/theme.ts`, `skins.ts
 ## Principles
 
 1. **The court is the interface.** During a match the court fills the screen. You score by tapping the half that won the rally.
-2. **One glance tells you the call.** The serving score is bright, the other is dimmed, a paddle marks the server, and a pill at the net shows the score call.
+2. **One glance tells you the call.** The serving score is bright, the other is dimmed, a paddle marks the server, and a pill at the net shows the score call, with "Game point" above it when the next serving point would win.
 3. **The court style is the theme.** Choosing a style changes the whole app, not only the board.
 4. **Same structure, different skin.** Every style has the same layout. Styles differ only in tokens.
 5. **Motion explains.** Animation shows what just happened: who moved, who serves now. It is never decoration only.
@@ -16,12 +16,13 @@ The values here are copied from `Source/src/Components/Dink/theme.ts`, `skins.ts
 
 | Screen | Purpose |
 |---|---|
-| Home | Start a match, open the rules, reach History and Settings. A quiet line of site links closes the screen (on desktop the rail carries it) |
-| Setup | Singles or doubles, player names (with suggestions), play to 11, 15 or 21, win by two |
-| Play | The live court. Tap to score, undo, open the rules sheet, leave or restart |
-| Complete | The result, with the winner celebrated |
-| History | Finished matches |
-| Settings | Court style, accent, animation speed, about (with the site links) |
+| Home | Resume the unfinished match (first, with its score and who serves), start a match (which asks first while one is unfinished), open the rules, reach History and Settings. A quiet line of site links closes the screen (on desktop the rail carries it) |
+| Setup | Singles or doubles, player names (with suggestions), who serves first, play to 11, 15 or 21, win by two. Start match is pinned to the bottom |
+| Play | The live court. Tap a half to score; see [Play screen](#play-screen). The screen stays awake until the game is won, and an unfinished match reopens here |
+| Complete | The result, with the winner celebrated, in the style's score type. The last point can be undone from here. A duration over four hours (a match resumed much later) is left out |
+| History | Finished matches, one line per side with the winner ticked and bold. Clearing asks first |
+| Page not found | Any other address: the Dink mark, a link back to the app and the site links, in the Court style |
+| Settings | Court style, accent, animation speed, remembered player names (remove one or all), about (with the site links) |
 | How to play | The rules of pickleball, as a screen from Home and a sheet during play |
 
 ## Site links
@@ -47,23 +48,65 @@ Order as shown in Settings (`SKIN_ORDER`). The id is what is stored; the label i
 | Background | `#E7EFE4` | `#0A0B0E` | gradient `#1A0B3D` → `#3D1170` → `#7C1D6F` → `#B83270` | `#073E3A` | `#F1EADB` |
 | Card | `#FFFFFF` | `#15191F` | `rgba(20,9,46,.46)` | `rgba(4,38,36,.5)` | `#FBF6EA` |
 | Ink | `#14181A` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#2A2520` |
-| Muted | `#5A6065` | white 56% | white 72% | white 64% | `#6B5F4E` |
-| Soft | `#F1F5EE` | `#1B212B` | white 10% | white 8% | `#EFE7D5` |
+| Muted | `#5A6065` | white 56% | white 86% | white 64% | `#6B5F4E` |
+| Soft | `#F1F5EE` | `#1B212B` | `rgba(20,9,46,.22)` | white 8% | `#EFE7D5` |
 | Frame | `#DBDDD7` | `#000000` | `#160A33` | `#052E2B` | `#E3D9C3` |
 | Card blur | none | none | 18px | 14px | none |
+| Browser bar (`bar`) | `#E7EFE4` | `#0A0B0E` | `#1A0B3D` | `#073E3A` | `#F1EADB` |
 
-`DinkApp` writes these to `--app-bg`, `--app-card`, `--app-ink`, `--app-muted`, `--app-line`, `--app-soft`, `--app-frame`, `--app-celebrate` and `--app-card-blur`.
+`useAppTheme` writes these to `--app-bg`, `--app-card`, `--app-ink`, `--app-muted`, `--app-line`, `--app-soft`, `--app-frame`, `--app-celebrate` and `--app-card-blur`, and the browser bar colour to the `theme-color` meta tag.
+
+Three more tokens in `T` are mixed from these, so each style gets its own:
+
+| Token | Value | Used for |
+|---|---|---|
+| `T.edge` | ink at 65% | The edge of every control, and a switch's off track: at least 3:1 on every background |
+| `T.surface` | the card colour over the dark `celebrate` colour | An opaque card, for menus that cover content and the off switch's knob |
+| `T.highlight` | 40% accent, 60% white | The accent on the dark result screen |
+
+Text is at least 4.5:1, over the whole of Glass's gradient too.
 
 ### Accents
 
 | Court accents | Colour | | Paper accents | Colour |
 |---|---|---|---|---|
-| Court | `#2E7D52` | | Rust | `#9C4A2A` |
-| Clay | `#BE4B2B` | | Pine | `#3E5C3A` |
+| Court | `#2B764D` | | Rust | `#9C4A2A` |
+| Clay | `#B44727` | | Pine | `#3E5C3A` |
 | Grape | `#6B4FB0` | | Navy | `#2F3E63` |
 | Ocean | `#1F6F8B` | | Plum | `#6E3A52` |
 
 Text on a Court accent is white; on a Paper accent it is `#FBF6EA`. The active accent is written to `--accent` and its text colour to `--accent-ink`. Styles with a fixed accent show a note in Settings instead of a picker.
+
+## Play screen
+
+On a short, narrow court (a small phone: at most 560px tall and 420px wide) the score digits sit between the players and the net instead of in the middle of each half, and the side-out banner is compact and centred over the net, where it briefly covers the score call.
+
+| Area | What is there |
+|---|---|
+| Header | Home and How to play on the left; Edit player names, Settings and New match on the right. New match is quiet (no fill) |
+| Court | Each half is one button, "Rally won by <side>". Names are plain text, with an ellipsis when too long. The score call at the net opens who is serving from which court |
+| Bottom bar | Undo across the width, 52px tall. When the game is won Undo turns quiet and "See result" joins it. Below: the format, target and win by two, then a one-line hint |
+
+- Names are changed in a dialog opened from the header, never on the court. A field left empty keeps the previous name.
+- A second tap on the same half within 400ms is ignored. "See result" ignores input for 600ms after the winning point.
+- A banner at the net announces a side-out, a second serve or an undo ("Undone" and the score call). A polite live region says every rally, undo, game point and win in words.
+- The win overlay dims the court under an 80% black scrim with light text: the score in the style's score type, then who won.
+- Dialogs (leave, new match, player names, the rules sheet) take focus, keep it, close on Escape and give it back (`useModal`). The centred ones are opaque, in the style's card colour.
+- On its side (landscape, under 500px tall) the app fills the screen, the header becomes a left column and the bottom bar a right column, and the court keeps the full height.
+
+### Court score colours
+
+The serving score is the brighter one. The other is still readable in sunlight: at least 4.5:1 on the court in every style and accent.
+
+| Style | Court surface | Serving | Not serving |
+|---|---|---|---|
+| Court | accent with 25% black (65% accent at the net) | white | 40% accent, 60% white |
+| Neon | `#1A1F28` | `#A6FF00` | `#8A8F99` |
+| Glass | `rgba(10,5,35,.5)` over the gradient | white | `#C9A9D6` |
+| Split | `#0A544E` to `#084A45` | `#FFD43B` | `#A9C6C2` |
+| Paper | cream | `#2A2520` | `#756956` |
+
+The keyboard focus ring inside a half is white (Court, Glass), lime (Neon), yellow (Split) or ink (Paper).
 
 ## Type
 
@@ -73,7 +116,7 @@ Text on a Court accent is white; on a Paper accent it is `#FBF6EA`. The active a
 | Body | Inter Tight (500 to 800) | Text, labels |
 | Serif | Fraunces (400, 500) | The Paper style's scores and captions |
 
-Fonts are loaded from Google Fonts in `Source/index.html`. Scores on the court are set at 122 to 140px for singles and 110 to 124px for doubles, depending on the style.
+Fonts are loaded from Google Fonts in `Source/index.html`. Scores on the court are set at 122 to 140px for singles and 110 to 124px for doubles, depending on the style, and shrink to fit a short or narrow court.
 
 ## Layout
 
@@ -87,6 +130,13 @@ The rail holds the Dink mark, the line "Keep score, not the arguments.", a short
 
 The court itself: two halves with the net between them, each half split into a right and a left service court, with the kitchen nearest the net. The bottom half is the first team.
 
+## Controls and headings
+
+- Touch targets are at least 44px. Site links are at least 24px, and 44px on touch screens.
+- Choices of one (format, serves first, game to, speed, style, accent) are radio groups, moved with the arrow keys. Win by 2 is a switch: the knob and track differ by at least 3:1 both on and off.
+- Inputs are 16px, so a phone does not zoom in when one is focused.
+- Each screen has one `h1`, section headings and a `main` area.
+
 ## Motion
 
 | Effect | What it shows |
@@ -98,7 +148,9 @@ The court itself: two halves with the net between them, each half split into a r
 | Banner at the net | Side-out, or second serve, naming the server |
 | Screen slide-in | Moving between screens |
 
-Speed is a setting: Calm 640ms, Default 460ms, Snappy 300ms. With `prefers-reduced-motion`, the score pop, the screen slide-in and the button animations are switched off.
+Speed is a setting: Calm 640ms, Default 460ms, Snappy 300ms. It also scales the banner, ripple, "+1" and score pop. The "+1" rises beside the score, not on it.
+
+With `prefers-reduced-motion` nothing moves: players and paddle jump to their places, there is no ripple, "+1", pop or slide, and the banner and dialogs appear at once.
 
 ## Adding a court style
 

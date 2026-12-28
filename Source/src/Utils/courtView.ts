@@ -14,6 +14,7 @@ import type {
   ServeEvent,
   TeamIdx,
 } from '../Types/Game';
+import { sentence } from './wording';
 
 /** The minimal shape the court helpers read (a subset of the live match view). */
 export interface CourtView {
@@ -113,5 +114,5 @@ export function announceFromEvent(ev: ServeEvent | null): AnnounceCopy | null {
   if (ev.kind === 'second')
     return { title: 'Service change', body: `Second serve · ${ev.name}`, team: ev.team };
 
-  return { title: 'Side out', body: `${ev.name} serves`, team: ev.team };
+  return { title: 'Side out', body: sentence(ev.name, 'serve'), team: ev.team };
 }

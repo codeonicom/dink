@@ -1,4 +1,4 @@
-/* Rules.tsx — "How to play" content for Dink.
+/* Rules.tsx — "How to play" for Dink.
  *
  * Theme-aware: reads the shared T tokens + accent (which DinkApp re-points per
  * Court Style), so the standalone screen matches the app shell and the in-game
@@ -7,162 +7,32 @@
  * Exports: RulesScreen (full screen, from Home) and RulesSheet (in-game overlay). */
 
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
+import { useModal } from '../../Hooks/useModal';
+import type { Mode } from '../../Types/Game';
+import { DOUBLES, type Rule, SINGLES, UNIVERSAL } from './rulesContent';
+import { ServeDiagram } from './ServeDiagram';
 import { accent, accentInk, T } from './theme';
 import { Card, Screen, Segmented, TopBar } from './UiKit';
 
-/* ── Small court diagram: serve goes cross-court; even score → right box ── */
-function ServeDiagram() {
-  const ink = 'var(--app-ink, #14181A)';
+/** Rules with their own jump chip, by title. */
+const CHIP_RULES: Record<string, string> = {
+  'The basics': 'Basics',
+  'The kitchen': 'Kitchen',
+  Faults: 'Faults',
+};
 
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-      <svg
-        width="108"
-        height="150"
-        viewBox="0 0 108 150"
-        style={{ flexShrink: 0, color: ink }}
-        aria-hidden="true"
-      >
-        <rect
-          x="4"
-          y="4"
-          width="100"
-          height="142"
-          rx="6"
-          fill="color-mix(in oklab, var(--accent) 9%, transparent)"
-          stroke="currentColor"
-          strokeOpacity="0.32"
-          strokeWidth="1.4"
-        />
-        <line
-          x1="4"
-          y1="75"
-          x2="104"
-          y2="75"
-          stroke="currentColor"
-          strokeOpacity="0.5"
-          strokeWidth="2"
-        />
-        <rect
-          x="4"
-          y="56"
-          width="100"
-          height="19"
-          fill="color-mix(in oklab, var(--accent) 14%, transparent)"
-        />
-        <rect
-          x="4"
-          y="75"
-          width="100"
-          height="19"
-          fill="color-mix(in oklab, var(--accent) 14%, transparent)"
-        />
-        <line
-          x1="4"
-          y1="56"
-          x2="104"
-          y2="56"
-          stroke="currentColor"
-          strokeOpacity="0.3"
-          strokeWidth="1"
-        />
-        <line
-          x1="4"
-          y1="94"
-          x2="104"
-          y2="94"
-          stroke="currentColor"
-          strokeOpacity="0.3"
-          strokeWidth="1"
-        />
-        <line
-          x1="54"
-          y1="4"
-          x2="54"
-          y2="56"
-          stroke="currentColor"
-          strokeOpacity="0.3"
-          strokeWidth="1"
-        />
-        <line
-          x1="54"
-          y1="94"
-          x2="54"
-          y2="146"
-          stroke="currentColor"
-          strokeOpacity="0.3"
-          strokeWidth="1"
-        />
-        <rect
-          x="54"
-          y="94"
-          width="50"
-          height="52"
-          fill="color-mix(in oklab, var(--accent) 22%, transparent)"
-        />
-        <rect
-          x="4"
-          y="4"
-          width="50"
-          height="52"
-          fill="color-mix(in oklab, var(--accent) 12%, transparent)"
-        />
-        <line
-          x1="79"
-          y1="120"
-          x2="29"
-          y2="30"
-          stroke="var(--accent)"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-          strokeLinecap="round"
-        />
-        <circle cx="79" cy="120" r="5" fill="var(--accent)" />
-        <circle cx="29" cy="30" r="3.5" fill="none" stroke="var(--accent)" strokeWidth="2" />
-      </svg>
-      <div>
-        <div
-          style={{
-            fontFamily: T.display,
-            fontWeight: 800,
-            fontSize: 15,
-            color: T.ink,
-            marginBottom: 5,
-          }}
-        >
-          Always serve cross-court (diagonally)
-        </div>
-        <div
-          style={{
-            fontFamily: T.body,
-            fontSize: 13,
-            color: T.muted,
-            lineHeight: 1.45,
-            fontWeight: 500,
-          }}
-        >
-          The serve always travels <b style={{ color: T.ink }}>diagonally</b>, clearing the kitchen
-          into the box across from you. In <b style={{ color: T.ink }}>singles</b>, serve from the
-          right on even scores and the left on odd. In <b style={{ color: T.ink }}>doubles</b>,
-          server 1 is whoever is standing in the <b style={{ color: T.ink }}>right service court</b>{' '}
-          when the team wins back the serve.
-        </div>
-      </div>
-    </div>
-  );
-}
+/** Heading levels: the screen's title is h1, the sheet's is h2. */
+type Level = 'h2' | 'h3' | 'h4';
 
-interface Rule {
-  title: string;
-  body: ReactNode;
-}
+function RuleItem({ n, rule, as, id }: { n: number; rule: Rule; as: Level; id?: string }) {
+  const Title = as;
 
-function RuleItem({ n, rule }: { n: number; rule: Rule }) {
   return (
     <div style={{ display: 'flex', gap: 13, alignItems: 'flex-start' }}>
       <div
+        aria-hidden="true"
         style={{
           width: 28,
           height: 28,
@@ -182,17 +52,19 @@ function RuleItem({ n, rule }: { n: number; rule: Rule }) {
         {n}
       </div>
       <div>
-        <div
+        <Title
+          id={id}
+          tabIndex={id ? -1 : undefined}
           style={{
             fontFamily: T.display,
             fontWeight: 800,
             fontSize: 15.5,
             color: T.ink,
-            marginBottom: 3,
+            margin: '0 0 3px',
           }}
         >
           {rule.title}
-        </div>
+        </Title>
         <div
           style={{
             fontFamily: T.body,
@@ -210,9 +82,13 @@ function RuleItem({ n, rule }: { n: number; rule: Rule }) {
   );
 }
 
-function RulesLabel({ children }: { children: ReactNode }) {
+function RulesLabel({ children, as, id }: { children: ReactNode; as: Level; id: string }) {
+  const Title = as;
+
   return (
-    <div
+    <Title
+      id={id}
+      tabIndex={-1}
       style={{
         fontFamily: T.display,
         fontWeight: 800,
@@ -224,193 +100,141 @@ function RulesLabel({ children }: { children: ReactNode }) {
       }}
     >
       {children}
+    </Title>
+  );
+}
+
+interface SectionProps {
+  id: string;
+  as: Level;
+  item: Level;
+}
+
+function FormatRules({ id, as, item, initial }: SectionProps & { initial: Mode }) {
+  const [fmt, setFmt] = useState<Mode>(initial);
+  const list = fmt === 'singles' ? SINGLES : DOUBLES;
+
+  return (
+    <section>
+      <RulesLabel as={as} id={`${id}-format`}>
+        Scoring and serving
+      </RulesLabel>
+      <Segmented
+        labelledBy={`${id}-format`}
+        value={fmt}
+        onChange={setFmt}
+        options={[
+          { value: 'singles', label: 'Singles' },
+          { value: 'doubles', label: 'Doubles' },
+        ]}
+      />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 18 }}>
+        {list.map((r, i) => (
+          <RuleItem key={fmt + i} n={i + 1} rule={r} as={item} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function DiagramCard({ id }: { id: string }) {
+  return (
+    <div id={`${id}-serve`} tabIndex={-1}>
+      <Card style={{ padding: 16 }}>
+        <ServeDiagram />
+      </Card>
     </div>
   );
 }
 
-const UNIVERSAL: Rule[] = [
-  {
-    title: 'The basics',
-    body: (
-      <>
-        Games go to <b>11</b> (sometimes <b>15</b> or <b>21</b>) and you must <b>win by 2</b> —
-        there&apos;s no cap, so 10–10 plays on until a side leads by two. Only the side that&apos;s
-        serving can score: win a rally on the return and you take the serve, not a point.
-      </>
-    ),
-  },
-  {
-    title: 'The court',
-    body: (
-      <>
-        The court is <b>44 × 20 ft</b>. The 7-foot strip on each side of the net is the{' '}
-        <b>kitchen</b> (the non-volley zone); behind it a centre line splits each side into two{' '}
-        <b>service boxes</b>.
-      </>
-    ),
-  },
-  {
-    title: 'Serving',
-    body: (
-      <>
-        Serve <b>underhand</b>, striking the ball below your waist. The serve travels diagonally and
-        must land past the kitchen in the service box across from you.
-      </>
-    ),
-  },
-  {
-    title: 'Net serves & the line',
-    body: (
-      <>
-        A serve that <b>clips the net</b> and still lands in the correct service box is <b>good</b>{' '}
-        — play on, there&apos;s no replay. But the serve must clear the kitchen: landing in the
-        non-volley zone <b>or on the kitchen line</b> is a fault. That kitchen line is the only
-        service-box line that doesn&apos;t count — landing on any other line (sideline, baseline or
-        centre) is in.
-      </>
-    ),
-  },
-  {
-    title: 'The two-bounce rule',
-    body: (
-      <>
-        Right after the serve the ball must bounce <b>once on each side</b> before it can be hit in
-        the air: serve bounces, return bounces, then volleys are allowed.
-      </>
-    ),
-  },
-  {
-    title: 'The kitchen',
-    body: (
-      <>
-        The 7-foot zone at the net is the <b>non-volley zone</b>. You can&apos;t volley while
-        standing in it or on its line — and it&apos;s still a fault if your <b>momentum</b> from a
-        volley carries you (or anything you&apos;re wearing or holding) into the kitchen or onto the
-        line, even after the ball is gone. Step in only to play a ball that has already bounced.
-      </>
-    ),
-  },
-  {
-    title: 'Faults',
-    body: (
-      <>
-        A rally ends on a fault: the ball is hit <b>out</b> or <b>into the net</b> (a ball that
-        nicks the net but still lands in is good — play on), it&apos;s{' '}
-        <b>volleyed from the kitchen</b>, or it breaks the two-bounce rule.
-      </>
-    ),
-  },
-];
+function SharedRules({ id, as, item }: SectionProps) {
+  return (
+    <section>
+      <RulesLabel as={as} id={`${id}-shared`}>
+        The rules, either way
+      </RulesLabel>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        {UNIVERSAL.map((r, i) => (
+          <RuleItem
+            key={r.title}
+            n={i + 1}
+            rule={r}
+            as={item}
+            id={CHIP_RULES[r.title] && `${id}-${CHIP_RULES[r.title]}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
-const SINGLES: Rule[] = [
-  {
-    title: 'One server',
-    body: (
-      <>
-        There&apos;s a single server per side. Keep serving — and scoring — as long as you keep
-        winning rallies.
-      </>
-    ),
-  },
-  {
-    title: 'Side-out',
-    body: (
-      <>
-        Lose a rally and the serve passes to your opponent. They don&apos;t get a point — only the
-        server can score.
-      </>
-    ),
-  },
-  {
-    title: 'Reading the score',
-    body: (
-      <>
-        It&apos;s called as two numbers — <b>your score, then theirs</b>. Your score also sets your
-        serve side: right when even, left when odd.
-      </>
-    ),
-  },
-];
+/** Scroll the list the element is in, and nothing outside it. */
+function scrollToInList(el: HTMLElement) {
+  let box = el.parentElement;
+  while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+  if (box) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top;
+  el.focus({ preventScroll: true });
+}
 
-const DOUBLES: Rule[] = [
-  {
-    title: 'Both partners serve',
-    body: (
-      <>
-        Each player on a team serves before the serve passes over — except the very first service of
-        the game, when the starting team gets just <b>one</b> server.
-      </>
-    ),
-  },
-  {
-    title: 'Three-number score',
-    body: (
-      <>
-        The score is called as <b>your score – their score – server number</b> (1 or 2). Every game
-        begins at <b>0–0–2</b>.
-      </>
-    ),
-  },
-  {
-    title: 'Win, swap & repeat',
-    body: (
-      <>
-        Win a rally on serve and the two partners <b>swap sides</b>; the same player serves again.
-        Lose it and your partner serves next (server 2) — <b>from the other side</b>, since you
-        don&apos;t swap on a service change. Lose again — side-out.
-      </>
-    ),
-  },
-  {
-    title: 'Who serves first',
-    body: (
-      <>
-        When your team wins back the serve,{' '}
-        <b>server 1 is whoever is standing in the right service court</b>. Partners only swap sides
-        when they score, so the score tells you who that is. Server 2 is then the partner, serving
-        from the left.
-      </>
-    ),
-  },
-];
+function JumpChips({ id, chips }: { id: string; chips: [string, string][] }) {
+  const jump = (to: string) => {
+    const el = document.getElementById(`${id}-${to}`);
+    if (el) scrollToInList(el);
+  };
+
+  return (
+    <nav aria-label="Jump to" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {chips.map(([to, label]) => (
+        <button
+          key={to}
+          onClick={() => jump(to)}
+          style={{
+            minHeight: 44,
+            padding: '0 14px',
+            borderRadius: 999,
+            border: `1px solid ${T.line}`,
+            background: T.soft,
+            color: T.ink,
+            cursor: 'pointer',
+            fontFamily: T.display,
+            fontWeight: 800,
+            fontSize: 14,
+          }}
+        >
+          {label}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+interface RulesBodyProps {
+  initialMode?: Mode;
+  /** Opened during a match: scoring and serving come first. */
+  inPlay?: boolean;
+}
 
 /** The scrollable body, shared by the full screen and the in-game sheet. */
-export function RulesBody() {
-  const [fmt, setFmt] = useState<'singles' | 'doubles'>('singles');
-  const list = fmt === 'singles' ? SINGLES : DOUBLES;
+export function RulesBody({ initialMode = 'singles', inPlay = false }: RulesBodyProps) {
+  const id = useId();
+  const as: Level = inPlay ? 'h3' : 'h2';
+  const item: Level = inPlay ? 'h4' : 'h3';
+  const format = <FormatRules key="f" id={id} as={as} item={item} initial={initialMode} />;
+  const diagram = <DiagramCard key="d" id={id} />;
+  const shared = <SharedRules key="s" id={id} as={as} item={item} />;
+  const formatChip: [string, string] = ['format', 'Scoring and serving'];
+  const serveChip: [string, string] = ['serve', 'Serve direction'];
+  const ruleChips = Object.values(CHIP_RULES).map((label): [string, string] => [label, label]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-      <Card style={{ padding: 16 }}>
-        <ServeDiagram />
-      </Card>
-
-      <div>
-        <RulesLabel>The rules, either way</RulesLabel>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {UNIVERSAL.map((r, i) => (
-            <RuleItem key={i} n={i + 1} rule={r} />
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <RulesLabel>By format</RulesLabel>
-        <Segmented
-          value={fmt}
-          onChange={setFmt}
-          options={[
-            { value: 'singles', label: 'Singles' },
-            { value: 'doubles', label: 'Doubles' },
-          ]}
-        />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 18 }}>
-          {list.map((r, i) => (
-            <RuleItem key={fmt + i} n={i + 1} rule={r} />
-          ))}
-        </div>
-      </div>
-
+      <JumpChips
+        id={id}
+        chips={
+          inPlay ? [formatChip, serveChip, ...ruleChips] : [serveChip, ...ruleChips, formatChip]
+        }
+      />
+      {inPlay ? [format, diagram, shared] : [diagram, shared, format]}
       <div
         style={{
           fontFamily: T.body,
@@ -418,7 +242,6 @@ export function RulesBody() {
           color: T.muted,
           textAlign: 'center',
           fontWeight: 500,
-          opacity: 0.8,
           paddingTop: 2,
         }}
       >
@@ -439,9 +262,12 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
 }
 
 /** In-game sheet (scoreboard ? button). Inherits the active theme via T. */
-export function RulesSheet({ onClose }: { onClose: () => void }) {
+export function RulesSheet({ mode, onClose }: { mode?: Mode; onClose: () => void }) {
+  const { titleId, dialogProps } = useModal(onClose);
+
   return (
     <div
+      className="dink-modal"
       onClick={onClose}
       style={{
         position: 'absolute',
@@ -456,9 +282,9 @@ export function RulesSheet({ onClose }: { onClose: () => void }) {
       }}
     >
       <div
+        {...dialogProps}
+        className="dink-sheet"
         onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
         style={{
           position: 'relative',
           background: T.card,
@@ -474,61 +300,7 @@ export function RulesSheet({ onClose }: { onClose: () => void }) {
           animation: 'screenIn .3s cubic-bezier(.25,1,.4,1) both',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '16px 20px 10px',
-            flexShrink: 0,
-          }}
-        >
-          <div
-            style={{
-              width: 38,
-              height: 4,
-              borderRadius: 999,
-              background: T.line,
-              position: 'absolute',
-              left: '50%',
-              top: 8,
-              transform: 'translateX(-50%)',
-            }}
-          />
-          <span
-            style={{
-              fontFamily: T.display,
-              fontWeight: 900,
-              fontSize: 19,
-              color: T.ink,
-              letterSpacing: '-0.01em',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            How to play
-          </span>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: 999,
-              border: 0,
-              cursor: 'pointer',
-              background: T.soft,
-              color: T.ink,
-              fontSize: 18,
-              fontWeight: 700,
-              lineHeight: 1,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            ×
-          </button>
-        </div>
+        <SheetHead titleId={titleId} onClose={onClose} />
         <div
           style={{
             overflowY: 'auto',
@@ -536,9 +308,71 @@ export function RulesSheet({ onClose }: { onClose: () => void }) {
             padding: '6px 20px 26px',
           }}
         >
-          <RulesBody />
+          <RulesBody initialMode={mode} inPlay />
         </div>
       </div>
+    </div>
+  );
+}
+
+function SheetHead({ titleId, onClose }: { titleId: string; onClose: () => void }) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '14px 14px 8px 20px',
+        flexShrink: 0,
+      }}
+    >
+      <div
+        style={{
+          width: 38,
+          height: 4,
+          borderRadius: 999,
+          background: T.line,
+          position: 'absolute',
+          left: '50%',
+          top: 8,
+          transform: 'translateX(-50%)',
+        }}
+      />
+      <h2
+        id={titleId}
+        style={{
+          margin: 0,
+          fontFamily: T.display,
+          fontWeight: 900,
+          fontSize: 19,
+          color: T.ink,
+          letterSpacing: '-0.01em',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        How to play
+      </h2>
+      <button
+        onClick={onClose}
+        aria-label="Close"
+        style={{
+          width: 44,
+          height: 44,
+          borderRadius: 999,
+          border: 0,
+          cursor: 'pointer',
+          background: T.soft,
+          color: T.ink,
+          fontSize: 22,
+          fontWeight: 700,
+          lineHeight: 1,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        ×
+      </button>
     </div>
   );
 }

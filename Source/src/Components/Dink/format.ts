@@ -16,7 +16,13 @@ export function fmtDate(ts: number): string {
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
 
-export function fmtDur(ms: number): string {
+/** A match resumed days later has run no such time on court, so past this the
+ * duration is not shown. */
+export const MAX_SHOWN_DURATION_MS = 4 * 60 * 60_000;
+
+/** The match's length, or null when it is too long to be a game's. */
+export function fmtDur(ms: number): string | null {
+  if (ms > MAX_SHOWN_DURATION_MS) return null;
   const min = Math.max(1, Math.round(ms / 60000));
 
   return min < 60 ? `${min} min` : `${Math.floor(min / 60)}h ${min % 60}m`;

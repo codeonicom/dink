@@ -3,12 +3,23 @@
  * The roster is a recency- + frequency-ranked list of every real player name
  * typed into a match. Generic placeholder names are never catalogued. */
 
-import type { MatchNames, RosterEntry } from '../Types/Game';
+import type { DoublesNames, MatchNames, Pair, RosterEntry } from '../Types/Game';
 
 /** How many players the roster keeps; the least recent drop off. */
 const ROSTER_LIMIT = 80;
 
-const SKIP = new Set(['opponent', 'partner', 'player 1', 'player 2', 'player', '']);
+/** Names a blank field takes; the setup fields show the same words as placeholders.
+ * "You" is the phone's owner. */
+export const SINGLES_FALLBACK: Pair = ['You', 'Opponent'];
+export const DOUBLES_FALLBACK: DoublesNames = [
+  ['You', 'Partner'],
+  ['Player 1', 'Player 2'],
+];
+
+/** Stand-ins that are never remembered as players. */
+const SKIP = new Set(
+  ['', 'player', ...SINGLES_FALLBACK, ...DOUBLES_FALLBACK.flat()].map((n) => n.toLowerCase())
+);
 
 /** Flatten singles/doubles names into a flat list of strings. */
 export function flattenNames(names: MatchNames): string[] {
@@ -40,6 +51,26 @@ export function foldRoster(roster: RosterEntry[], names: MatchNames, now: number
   list.sort((a, b) => b.at - a.at || b.n - a.n);
 
   return list.slice(0, ROSTER_LIMIT);
+}
+
+/** Take back what `foldRoster` added for these names; a player with no matches
+ * left is dropped. Returns a new list. */
+export function unfoldRoster(roster: RosterEntry[], names: MatchNames): RosterEntry[] {
+  const list = roster.map((p) => ({ ...p }));
+  flattenNames(names).forEach((raw) => {
+    const key = (raw || '').trim().toLowerCase();
+    const ex = list.find((p) => p.name.toLowerCase() === key);
+    if (ex) ex.n -= 1;
+  });
+
+  return list.filter((p) => p.n > 0);
+}
+
+/** The roster without the named player (case-insensitive). Returns a new list. */
+export function withoutPlayer(roster: RosterEntry[], name: string): RosterEntry[] {
+  const key = name.trim().toLowerCase();
+
+  return roster.filter((p) => p.name.toLowerCase() !== key);
 }
 
 /**

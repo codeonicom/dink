@@ -7,6 +7,7 @@
  * `localStorage` — timestamps and the undo stack live in the store. */
 
 import type {
+  Court,
   DoublesNames,
   MatchConfig,
   MatchState,
@@ -18,14 +19,17 @@ import type {
 
 /** Initial state for a new match. */
 export function freshState(config: MatchConfig): MatchState {
+  const servesFirst = config.servesFirst ?? DEFAULT_SERVES_FIRST;
+
   return {
     mode: config.mode,
     names: config.names,
     target: config.target,
     winByTwo: config.winByTwo,
+    servesFirst,
     score: [0, 0],
-    server: 0,
-    serverD: { team: 0, number: 2 },
+    server: servesFirst,
+    serverD: { team: servesFirst, number: 2 },
     serverPlayer: 0,
     positions: [
       [0, 1],
@@ -36,10 +40,13 @@ export function freshState(config: MatchConfig): MatchState {
   };
 }
 
-/** The player who serves first for `team` on a side-out: the one whose current
- * court matches the team's score parity (right court when even, left when odd). */
-function incomingServer(positions: Positions, score: [number, number], team: TeamIdx): number {
-  return positions[team][score[team] % 2 === 0 ? 0 : 1];
+/** Which team serves first when the configuration does not say: the bottom one. */
+export const DEFAULT_SERVES_FIRST: TeamIdx = 0;
+
+/** Server 1 after a side-out: whoever stands in `team`'s right court. Partners
+ * swap only when they score, so this already accounts for the team's score. */
+function incomingServer(positions: Positions, team: TeamIdx): number {
+  return positions[team][0];
 }
 
 /** Winner team index, or null if the game is still live. */
@@ -54,6 +61,16 @@ export function winnerOf(
   if (winByTwo && Math.abs(a - b) < 2) return null;
 
   return a > b ? 0 : 1;
+}
+
+/** The court the server stands in. Singles follows the server's score; in
+ * doubles it is wherever the serving player currently stands. */
+export function servingSideOf(state: MatchState): Court {
+  if (state.mode === 'singles') {
+    return state.score[state.server] % 2 === 0 ? 'right' : 'left';
+  }
+
+  return state.positions[state.serverD.team][0] === state.serverPlayer ? 'right' : 'left';
 }
 
 /** Name of whoever is serving in a given state (matches the court highlight). */
@@ -94,7 +111,7 @@ export function award(s: MatchState, winner: TeamIdx): MatchState {
       // 0-0-2 rule: only one player serves before the first side-out.
       const nt = (1 - t) as TeamIdx;
       next.serverD = { team: nt, number: 1 };
-      next.serverPlayer = incomingServer(next.positions, next.score, nt);
+      next.serverPlayer = incomingServer(next.positions, nt);
       next.isFirstService = false;
       kind = 'sideout';
     } else if (s.serverD.number === 1) {
@@ -106,7 +123,7 @@ export function award(s: MatchState, winner: TeamIdx): MatchState {
       // Server 2 lost: side-out to the other team's first server.
       const nt = (1 - t) as TeamIdx;
       next.serverD = { team: nt, number: 1 };
-      next.serverPlayer = incomingServer(next.positions, next.score, nt);
+      next.serverPlayer = incomingServer(next.positions, nt);
       kind = 'sideout';
     }
   }

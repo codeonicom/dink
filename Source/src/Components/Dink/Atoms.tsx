@@ -1,8 +1,6 @@
-/* Atoms.tsx — the paddle glyph + the inline-editable name input. */
+/* Atoms.tsx — the paddle glyph. */
 
 import type { CSSProperties } from 'react';
-
-import { NAME_MAX_LENGTH } from './theme';
 
 interface PaddleProps {
   size?: number;
@@ -44,52 +42,5 @@ export function Paddle({
         </text>
       )}
     </svg>
-  );
-}
-
-interface EditableNameProps {
-  value: string;
-  onChange: (value: string) => void;
-  style?: CSSProperties;
-  placeholder?: string;
-  maxLength?: number;
-}
-
-export function EditableName({
-  value,
-  onChange,
-  style,
-  placeholder = 'Name',
-  maxLength = NAME_MAX_LENGTH,
-}: EditableNameProps) {
-  return (
-    <input
-      value={value}
-      size={Math.max((value || '').length, (placeholder || '').length, 2)}
-      onChange={(e) => onChange(e.target.value.slice(0, maxLength))}
-      onFocus={(e) => e.target.select()}
-      onClick={(e) => e.stopPropagation()}
-      onMouseDown={(e) => e.stopPropagation()}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') e.currentTarget.blur();
-      }}
-      spellCheck={false}
-      placeholder={placeholder}
-      aria-label="Player name"
-      className="ex-edit-name"
-      style={{
-        background: 'transparent',
-        border: '1px solid transparent',
-        outline: 'none',
-        fontFamily: 'inherit',
-        padding: '4px 10px',
-        borderRadius: 8,
-        textAlign: 'center',
-        maxWidth: '100%',
-        minWidth: 0,
-        transition: 'border-color .15s ease, background .15s ease',
-        ...style,
-      }}
-    />
   );
 }

@@ -1,82 +1,144 @@
-/* Overlays.tsx — win overlay + leave/restart confirm dialog for the scoreboard. */
+/* Overlays.tsx — what sits over the court: the win overlay, the shared dialog
+ * shell, and the leave / new-match confirmation. */
 
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+
+import { useModal } from '../../Hooks/useModal';
 import type { MatchView } from '../../Stores/useMatchStore';
-import { recName } from './format';
+import type { TeamIdx } from '../../Types/Game';
+import { subjectName, verbFor } from '../../Utils/wording';
+import { sideOf } from './Board/call';
 import type { Skin } from './skins';
+import { accent, accentInk, T } from './theme';
 
-interface WinOverlayProps {
-  m: MatchView;
-  skin: Skin;
-  onFinish: () => void;
-}
-export function WinOverlay({ m, skin, onFinish }: WinOverlayProps) {
+/** Final result over the court. "See result" sits below, in the bottom bar. */
+export function WinOverlay({ m, skin }: { m: MatchView; skin: Skin }) {
   const winner = m.winner!;
-  const winName = recName(m, winner);
+  const side = sideOf(m, winner);
 
   return (
     <div
+      className="dink-modal"
       style={{
         position: 'absolute',
         inset: 0,
         zIndex: 8,
-        background: 'rgba(20,24,26,.46)',
+        background: 'rgba(12,14,16,.8)',
         backdropFilter: 'blur(3px)',
         WebkitBackdropFilter: 'blur(3px)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 14,
-        padding: 24,
+        gap: 8,
+        padding: 20,
+        color: skin.overlayInk,
+        textAlign: 'center',
       }}
     >
       <div
         style={{
-          fontSize: 12,
+          fontSize: 14,
           fontWeight: 800,
           letterSpacing: '.18em',
           textTransform: 'uppercase',
-          color: skin.overlayInk,
         }}
       >
-        Game · {m.score[winner]}–{m.score[1 - winner]}
+        Game
       </div>
       <div
         style={{
-          fontSize: 30,
+          fontSize: 'min(64px, 20cqh)',
+          fontWeight: skin.score.weight,
+          fontFamily: skin.score.font,
+          fontVariantNumeric: 'tabular-nums',
+          lineHeight: 1,
+        }}
+      >
+        {m.score[winner]}–{m.score[(1 - winner) as TeamIdx]}
+      </div>
+      <h2
+        style={{
+          margin: 0,
+          maxWidth: '100%',
+          overflowWrap: 'anywhere',
+          fontSize: 28,
           fontWeight: 900,
           color: '#fff',
-          textAlign: 'center',
-          lineHeight: 1.05,
+          lineHeight: 1.1,
           fontFamily: '"Bricolage Grotesque", system-ui',
           animation: 'dinkPop .5s cubic-bezier(.3,1.3,.5,1) both',
         }}
       >
-        {winName}
-        <br />
-        <span style={{ fontSize: 18, fontWeight: 700, color: 'rgba(255,255,255,.8)' }}>
-          wins it
+        {subjectName(side)}
+        <span style={{ display: 'block', fontSize: 18, fontWeight: 700 }}>
+          {verbFor(side, 'win')} it
         </span>
-      </div>
-      <button
-        onClick={onFinish}
-        style={{
-          marginTop: 6,
-          background: skin.accent,
-          color: skin.accentInk,
-          border: 0,
-          borderRadius: 999,
-          padding: '13px 26px',
-          fontSize: 15,
-          fontWeight: 800,
-          fontFamily: '"Bricolage Grotesque", system-ui',
-          cursor: 'pointer',
-          boxShadow: '0 6px 0 rgba(0,0,0,.2)',
-        }}
-      >
-        See result →
-      </button>
+      </h2>
     </div>
+  );
+}
+
+/** The scrim a dialog sits on. `onDismiss` runs on a tap outside the panel. */
+export function DialogShell({
+  skin,
+  onDismiss,
+  children,
+}: {
+  skin: Skin;
+  onDismiss?: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className="dink-modal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onDismiss?.();
+      }}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: 30,
+        background: 'rgba(8,10,12,.62)',
+        backdropFilter: 'blur(4px)',
+        WebkitBackdropFilter: 'blur(4px)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 20,
+        fontFamily: skin.fontFamily,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+interface DialogButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  primary?: boolean;
+}
+export function DialogButton({ primary, children, ...rest }: DialogButtonProps) {
+  return (
+    <button
+      type="button"
+      {...rest}
+      className="dink-btn"
+      style={{
+        flex: 1,
+        minHeight: 48,
+        padding: '10px 8px',
+        border: primary ? 0 : `1px solid ${T.edge}`,
+        cursor: 'pointer',
+        borderRadius: 999,
+        background: primary ? accent : T.soft,
+        color: primary ? accentInk : T.ink,
+        fontFamily: T.display,
+        fontWeight: 800,
+        fontSize: 15,
+      }}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -85,6 +147,7 @@ interface ConfirmDialogProps {
   title: string;
   body: string;
   confirmLabel: string;
+  cancelLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -93,106 +156,37 @@ export function ConfirmDialog({
   title,
   body,
   confirmLabel,
+  cancelLabel = 'Keep playing',
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
-  const dark = skin.id === 'paper' ? '#2A2520' : '#14181A';
+  const { titleId, dialogProps } = useModal(onCancel);
 
   return (
-    <div
-      onClick={onCancel}
-      style={{
-        position: 'absolute',
-        inset: 0,
-        zIndex: 30,
-        background: 'rgba(20,24,26,.5)',
-        backdropFilter: 'blur(4px)',
-        WebkitBackdropFilter: 'blur(4px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 26,
-      }}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        style={{
-          width: '100%',
-          maxWidth: 320,
-          background: '#fff',
-          borderRadius: 22,
-          padding: '24px 22px 18px',
-          boxShadow: '0 24px 60px rgba(0,0,0,.4)',
-          textAlign: 'center',
-          fontFamily: '"Bricolage Grotesque", "Inter Tight", system-ui',
-          animation: 'dinkPop .32s cubic-bezier(.3,1.3,.5,1) both',
-        }}
-      >
-        <div
-          style={{
-            fontWeight: 900,
-            fontSize: 21,
-            color: '#14181A',
-            letterSpacing: '-0.01em',
-          }}
-        >
+    <DialogShell skin={skin} onDismiss={onCancel}>
+      <div {...dialogProps} className="dink-dialog">
+        <h2 id={titleId} className="dink-dialog-title">
           {title}
-        </div>
-        <div
+        </h2>
+        <p
           style={{
-            fontFamily: '"Inter Tight", system-ui',
-            fontSize: 14.5,
+            fontFamily: T.body,
+            fontSize: 15,
             fontWeight: 500,
-            color: '#5A6065',
-            marginTop: 8,
+            color: T.muted,
+            margin: '8px 0 0',
             lineHeight: 1.4,
           }}
         >
           {body}
-        </div>
+        </p>
         <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
-          <button
-            onClick={onCancel}
-            className="dink-btn"
-            style={{
-              flex: 1,
-              border: 0,
-              cursor: 'pointer',
-              borderRadius: 999,
-              padding: '13px 0',
-              background: '#EEF1EC',
-              color: '#14181A',
-              fontFamily: 'inherit',
-              fontWeight: 800,
-              fontSize: 15,
-              boxShadow: '0 2px 0 rgba(20,24,26,.1)',
-            }}
-          >
-            Keep playing
-          </button>
-          <button
-            onClick={onConfirm}
-            className="dink-btn"
-            style={{
-              flex: 1,
-              border: 0,
-              cursor: 'pointer',
-              borderRadius: 999,
-              padding: '13px 0',
-              background: dark,
-              color: '#fff',
-              fontFamily: 'inherit',
-              fontWeight: 800,
-              fontSize: 15,
-              boxShadow: '0 3px 0 rgba(0,0,0,.22)',
-            }}
-          >
+          <DialogButton onClick={onCancel}>{cancelLabel}</DialogButton>
+          <DialogButton onClick={onConfirm} primary>
             {confirmLabel}
-          </button>
+          </DialogButton>
         </div>
       </div>
-    </div>
+    </DialogShell>
   );
 }

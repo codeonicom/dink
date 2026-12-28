@@ -1,100 +1,15 @@
-/* UiKit.tsx — shared Dink UI: icons, buttons, controls, screen scaffold, frame.
+/* UiKit.tsx — shared Dink UI: buttons, controls and the screen scaffold.
  * Court-View language, themeable per Court Style. There is no fake phone frame
  * or status bar; the app is responsive (mobile full-bleed, desktop = brand rail
- * + app surface). */
+ * + app surface). Icons are in `Icons.tsx`, the app frame in `Frame.tsx`. */
 
-import type { ButtonHTMLAttributes, CSSProperties, ReactElement, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
 
-import { Paddle } from './Atoms';
-import {
-  accent,
-  accentInk,
-  CODEONI_PLAYGROUND_URL,
-  CODEONI_PROJECT_URL,
-  CODEONI_URL,
-  T,
-} from './theme';
+import { radioProps } from './radioKeys';
+import { accent, accentInk, CARD_STYLE, chrome, HIT_SIZE, T } from './theme';
 
-/* ─── Icons (simple, geometric) ───────────────────────────────────────── */
-interface IconProps {
-  s?: number;
-  c?: string;
-}
-export const Icon = {
-  plus: ({ s = 20, c = 'currentColor' }: IconProps = {}): ReactElement => (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-      <path d="M12 5v14M5 12h14" stroke={c} strokeWidth="2.4" strokeLinecap="round" />
-    </svg>
-  ),
-  chev: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-      <path
-        d="M9 6l6 6-6 6"
-        stroke={c}
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  ),
-  clock: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="8.5" stroke={c} strokeWidth="1.8" />
-      <path
-        d="M12 7.5V12l3 2"
-        stroke={c}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  ),
-  list: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-      <path d="M5 7h14M5 12h14M5 17h9" stroke={c} strokeWidth="1.9" strokeLinecap="round" />
-    </svg>
-  ),
-  home: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-      <path
-        d="M4 11l8-6 8 6M6 10v8h12v-8"
-        stroke={c}
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  ),
-  bolt: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-      <path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z" fill={c} />
-    </svg>
-  ),
-  help: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="9" stroke={c} strokeWidth="1.8" />
-      <path
-        d="M9.3 9.3a2.7 2.7 0 1 1 3.4 2.6c-.7.2-1.1.7-1.1 1.4v.5"
-        stroke={c}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="11.6" cy="16.8" r="1.05" fill={c} />
-    </svg>
-  ),
-  book: ({ s = 18, c = 'currentColor' }: IconProps = {}): ReactElement => (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none">
-      <path
-        d="M12 6.5C10.5 5.3 8.4 5 4.8 5v12c3.6 0 5.7.3 7.2 1.5M12 6.5C13.5 5.3 15.6 5 19.2 5v12c-3.6 0-5.7.3-7.2 1.5M12 6.5v12"
-        stroke={c}
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  ),
-};
+export { SiteLinks } from './Frame';
+export { Icon } from './Icons';
 
 /* ─── Buttons ─────────────────────────────────────────────────────────── */
 type BtnKind = 'primary' | 'secondary' | 'ghost';
@@ -126,7 +41,7 @@ export function Btn({ kind = 'primary', children, style, ...rest }: BtnProps) {
       background: 'transparent',
       color: T.ink,
       boxShadow: 'none',
-      border: `1.5px solid ${T.line}`,
+      border: `1.5px solid ${T.edge}`,
     },
   };
 
@@ -146,26 +61,37 @@ interface SegmentedProps<V extends string | number> {
   value: V;
   onChange: (v: V) => void;
   options: SegOption<V>[];
+  /** Accessible name of the group: its text, or the id of the visible heading. */
+  label?: string;
+  labelledBy?: string;
   style?: CSSProperties;
 }
 
+/** A radio group drawn as one row of options. */
 export function Segmented<V extends string | number>({
   value,
   onChange,
   options,
+  label,
+  labelledBy,
   style,
 }: SegmentedProps<V>) {
+  const values = options.map((o) => o.value);
+
   return (
     <div
+      role="radiogroup"
+      aria-label={label}
+      aria-labelledby={labelledBy}
       style={{
         display: 'grid',
         gridAutoFlow: 'column',
-        gridAutoColumns: '1fr',
+        gridAutoColumns: 'minmax(0, 1fr)',
         gap: 4,
         padding: 4,
         background: T.soft,
         borderRadius: 14,
-        border: `1px solid ${T.line}`,
+        border: `1px solid ${T.edge}`,
         ...style,
       }}
     >
@@ -175,12 +101,17 @@ export function Segmented<V extends string | number>({
         return (
           <button
             key={String(o.value)}
-            onClick={() => onChange(o.value)}
+            type="button"
+            {...radioProps(values, value, o.value, onChange)}
             style={{
               border: 0,
               cursor: 'pointer',
               borderRadius: 11,
               padding: '10px 6px',
+              minHeight: HIT_SIZE,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
               fontFamily: T.display,
               fontWeight: 800,
               fontSize: 14,
@@ -201,37 +132,55 @@ export function Segmented<V extends string | number>({
 interface ToggleProps {
   on: boolean;
   onChange: (on: boolean) => void;
+  /** Id of the visible text that names the switch. */
+  labelledBy: string;
 }
-export function Toggle({ on, onChange }: ToggleProps) {
+export function Toggle({ on, onChange, labelledBy }: ToggleProps) {
   return (
     <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-labelledby={labelledBy}
       onClick={() => onChange(!on)}
-      aria-pressed={on}
       style={{
         width: 50,
-        height: 30,
-        borderRadius: 999,
+        height: HIT_SIZE,
         border: 0,
+        padding: 0,
         cursor: 'pointer',
-        background: on ? accent : '#C7CFC4',
-        position: 'relative',
-        transition: 'background .2s ease',
+        background: 'transparent',
+        display: 'flex',
+        alignItems: 'center',
         flexShrink: 0,
       }}
     >
       <span
+        data-track
         style={{
-          position: 'absolute',
-          top: 3,
-          left: on ? 23 : 3,
-          width: 24,
-          height: 24,
-          borderRadius: '50%',
-          background: '#fff',
-          transition: 'left .2s ease',
-          boxShadow: '0 1px 3px rgba(0,0,0,.3)',
+          position: 'relative',
+          width: 50,
+          height: 30,
+          borderRadius: 999,
+          background: on ? accent : T.edge,
+          transition: 'background .2s ease',
         }}
-      />
+      >
+        <span
+          data-knob
+          style={{
+            position: 'absolute',
+            top: 3,
+            left: on ? 23 : 3,
+            width: 24,
+            height: 24,
+            borderRadius: '50%',
+            background: on ? accentInk : T.surface,
+            transition: 'left .2s ease',
+            boxShadow: '0 1px 3px rgba(0,0,0,.3)',
+          }}
+        />
+      </span>
     </button>
   );
 }
@@ -239,34 +188,21 @@ export function Toggle({ on, onChange }: ToggleProps) {
 interface CardProps {
   children: ReactNode;
   style?: CSSProperties;
-  onClick?: () => void;
 }
-export function Card({ children, style, onClick }: CardProps) {
-  return (
-    <div
-      onClick={onClick}
-      style={{
-        background: T.card,
-        borderRadius: 20,
-        border: `1px solid ${T.line}`,
-        backdropFilter: 'var(--app-card-blur, none)',
-        WebkitBackdropFilter: 'var(--app-card-blur, none)',
-        boxShadow: '0 2px 0 rgba(20,24,26,.04)',
-        ...style,
-      }}
-    >
-      {children}
-    </div>
-  );
+export function Card({ children, style }: CardProps) {
+  return <div style={{ ...CARD_STYLE, ...style }}>{children}</div>;
 }
 
 interface LabelProps {
   children: ReactNode;
+  id?: string;
   style?: CSSProperties;
 }
-export function Label({ children, style }: LabelProps) {
+/** A section heading. */
+export function Label({ children, id, style }: LabelProps) {
   return (
-    <div
+    <h2
+      id={id}
       style={{
         fontFamily: T.display,
         fontWeight: 800,
@@ -279,26 +215,9 @@ export function Label({ children, style }: LabelProps) {
       }}
     >
       {children}
-    </div>
+    </h2>
   );
 }
-
-/** Round, transparent icon-button chrome (back chevron, settings gear, …). */
-export const chrome = (color: string): CSSProperties => ({
-  width: 34,
-  height: 34,
-  borderRadius: 999,
-  background: 'transparent',
-  border: 0,
-  color,
-  fontSize: 22,
-  fontWeight: 700,
-  lineHeight: 1,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  cursor: 'pointer',
-});
 
 interface TopBarProps {
   title: string;
@@ -306,42 +225,49 @@ interface TopBarProps {
   right?: ReactNode;
 }
 export function TopBar({ title, onBack, right }: TopBarProps) {
+  const side: CSSProperties = { minWidth: HIT_SIZE, display: 'flex' };
+
   return (
-    <div
+    <header
       style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        margin: '2px 0 16px',
-        minHeight: 38,
+        margin: '0 0 13px',
+        minHeight: HIT_SIZE,
       }}
     >
-      {onBack ? (
-        <button
-          onClick={onBack}
-          aria-label="Back"
-          style={{ ...chrome(T.ink), marginLeft: -8, fontSize: 26 }}
-        >
-          ‹
-        </button>
-      ) : (
-        <span style={{ width: 26 }} />
-      )}
-      <span style={{ fontFamily: T.display, fontWeight: 800, fontSize: 16, color: T.ink }}>
-        {title}
+      <span style={side}>
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Back"
+            style={{ ...chrome(T.ink), marginLeft: -12, fontSize: 26 }}
+          >
+            ‹
+          </button>
+        )}
       </span>
-      <span style={{ width: 26, display: 'flex', justifyContent: 'flex-end' }}>{right}</span>
-    </div>
+      <h1 style={{ fontFamily: T.display, fontWeight: 800, fontSize: 16, color: T.ink }}>
+        {title}
+      </h1>
+      <span style={{ ...side, justifyContent: 'flex-end' }}>{right}</span>
+    </header>
   );
 }
 
-/* ─── Screen scaffold + responsive app frame ──────────────────────────── */
+/* ─── Screen scaffold ─────────────────────────────────────────────────── */
 interface ScreenProps {
   children: ReactNode;
   bg?: string;
   pad?: boolean;
+  /** Pinned below the scrolling content. */
+  footer?: ReactNode;
 }
-export function Screen({ children, bg = T.bg, pad = true }: ScreenProps) {
+export function Screen({ children, bg = T.bg, pad = true, footer }: ScreenProps) {
+  const bottom = footer ? 16 : 30;
+
   return (
     <div
       className="dink-screen"
@@ -354,146 +280,20 @@ export function Screen({ children, bg = T.bg, pad = true }: ScreenProps) {
         animation: 'screenIn .34s cubic-bezier(.25,1,.4,1) both',
       }}
     >
-      <div
+      <main
         style={{
           flex: 1,
           minHeight: 0,
           overflowY: 'auto',
           WebkitOverflowScrolling: 'touch',
-          padding: pad ? 'max(18px, env(safe-area-inset-top)) 22px 30px' : 0,
+          padding: pad ? `max(18px, env(safe-area-inset-top)) 22px ${bottom}px` : 0,
         }}
       >
         {children}
-      </div>
-    </div>
-  );
-}
-
-interface SiteLinksProps {
-  style?: CSSProperties;
-  className?: string;
-}
-/** The way back to the main site: CodeOni's home, its playground and Dink's project page. */
-export function SiteLinks({ style, className }: SiteLinksProps) {
-  return (
-    <nav
-      aria-label="CodeOni"
-      className={className}
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        columnGap: 14,
-        rowGap: 4,
-        fontFamily: T.body,
-        fontSize: 12.5,
-        color: T.muted,
-        ...style,
-      }}
-    >
-      <a href={CODEONI_URL} style={{ color: 'inherit' }}>
-        by CodeOni
-      </a>
-      <a href={CODEONI_PLAYGROUND_URL} style={{ color: 'inherit' }}>
-        Playground
-      </a>
-      <a href={CODEONI_PROJECT_URL} style={{ color: 'inherit' }}>
-        About Dink
-      </a>
-    </nav>
-  );
-}
-
-interface AppFrameProps {
-  children: ReactNode;
-  screenBg?: string;
-}
-/**
- * Responsive shell. Mobile: the app fills the viewport. Tablet: a
- * centered elevated card. Desktop: a themed brand rail beside the app surface,
- * on an accent-glow backdrop. The layout/breakpoints live in `dink.css`; the
- * stage background is the live screen colour (passed in). The rail is only
- * shown on desktop (hidden via CSS otherwise).
- */
-export function AppFrame({ children, screenBg = T.bg }: AppFrameProps) {
-  return (
-    <div className="dink-frame">
-      <div className="dink-shell">
-        <aside className="dink-rail">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
-            <div
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 13,
-                background: accent,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Paddle size={18} color={accentInk} />
-            </div>
-            <span
-              style={{
-                fontFamily: T.display,
-                fontWeight: 900,
-                fontSize: 26,
-                letterSpacing: '-0.02em',
-                color: T.ink,
-              }}
-            >
-              Dink
-            </span>
-          </div>
-
-          <div>
-            <div
-              style={{
-                fontFamily: T.display,
-                fontWeight: 900,
-                fontSize: 40,
-                lineHeight: 1.04,
-                letterSpacing: '-0.025em',
-                color: T.ink,
-                textWrap: 'balance',
-              }}
-            >
-              Keep score,
-              <br />
-              not the arguments.
-            </div>
-            <div
-              style={{
-                fontFamily: T.body,
-                fontSize: 15,
-                color: T.muted,
-                marginTop: 14,
-                fontWeight: 500,
-                maxWidth: 260,
-              }}
-            >
-              Tap the court to score. Dink tracks serving, side-outs and the win — across singles
-              and doubles.
-            </div>
-          </div>
-
-          <div
-            style={{
-              fontFamily: T.body,
-              fontSize: 12.5,
-              color: T.muted,
-              fontWeight: 600,
-              opacity: 0.8,
-            }}
-          >
-            Dink · v1 — a friendlier way to keep score.
-            <SiteLinks style={{ marginTop: 6, color: 'inherit', fontSize: 'inherit' }} />
-          </div>
-        </aside>
-        <div className="dink-stage" style={{ background: screenBg }}>
-          {children}
-        </div>
-      </div>
+      </main>
+      {footer && (
+        <div style={{ padding: '10px 22px max(18px, env(safe-area-inset-bottom))' }}>{footer}</div>
+      )}
     </div>
   );
 }

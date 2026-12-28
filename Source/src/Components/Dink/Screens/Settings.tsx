@@ -4,17 +4,20 @@
  * Per-match rules (game-to, win-by-2) live on the New-match screen, not here. */
 
 import type { Settings } from '../../../Stores/useSettingsStore';
-import type { AccentKey, PaperAccentKey, SkinId } from '../../../Types/Game';
+import type { AccentKey, PaperAccentKey } from '../../../Types/Game';
 import { Paddle } from '../Atoms';
-import { SKIN_ORDER, SKINS } from '../skins';
+import { SKINS } from '../skins';
 import { accent, ACCENT_PICKERS, accentInk, FIXED_ACCENTS, T } from '../theme';
 import { Card, Label, Screen, Segmented, SiteLinks, TopBar } from '../UiKit';
+import { RememberedPlayers } from './RememberedPlayers';
+import { AccentPicker, ThemePicker } from './ThemePickers';
 
 interface SettingsScreenProps {
   settings: Settings;
   onChange: (patch: Partial<Settings>) => void;
   onBack: () => void;
 }
+// Long because it is one page of sections, mostly inline styles.
 export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenProps) {
   const set = (patch: Partial<Settings>) => onChange(patch);
   const style = settings.courtStyle || 'court';
@@ -30,8 +33,8 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
     <Screen>
       <TopBar title="Settings" onBack={onBack} />
 
-      <Label>Theme</Label>
-      <div
+      <Label id="settings-theme">Theme</Label>
+      <p
         style={{
           fontFamily: T.body,
           fontSize: 12.5,
@@ -41,125 +44,21 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
         }}
       >
         Sets the court and the whole app.
-      </div>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(5, 1fr)',
-          gap: 10,
-          marginBottom: 24,
-        }}
-      >
-        {SKIN_ORDER.map((key: SkinId) => {
-          const sk = SKINS[key];
-          const on = style === key;
+      </p>
+      <ThemePicker
+        value={style}
+        onChange={(courtStyle) => set({ courtStyle })}
+        labelledBy="settings-theme"
+      />
 
-          return (
-            <button
-              key={key}
-              onClick={() => set({ courtStyle: key })}
-              aria-label={sk.label}
-              style={{
-                border: 0,
-                cursor: 'pointer',
-                background: 'transparent',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 6,
-              }}
-            >
-              <span
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  height: 52,
-                  borderRadius: 12,
-                  background: sk.swatch,
-                  border: key === 'paper' ? '1px solid rgba(20,24,26,.14)' : '0',
-                  boxShadow: on
-                    ? `0 0 0 3px ${T.bg}, 0 0 0 5px ${accent}`
-                    : '0 2px 0 rgba(20,24,26,.1)',
-                  transition: 'box-shadow .15s ease',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                {sk.swatchDot && (
-                  <span
-                    style={{
-                      width: 13,
-                      height: 13,
-                      borderRadius: '50%',
-                      background: sk.swatchDot,
-                    }}
-                  />
-                )}
-              </span>
-              <span
-                style={{
-                  fontFamily: T.body,
-                  fontWeight: 700,
-                  fontSize: 11.5,
-                  color: on ? T.ink : T.muted,
-                }}
-              >
-                {sk.label}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <Label>Accent</Label>
+      <Label id="settings-accent">Accent</Label>
       {palette ? (
-        <div style={{ display: 'flex', gap: 12, marginBottom: 24 }}>
-          {Object.entries(palette).map(([key, p]) => {
-            const on = (accentVal || Object.keys(palette)[0]) === key;
-
-            return (
-              <button
-                key={key}
-                onClick={() => pickAccent(key)}
-                aria-label={p.label}
-                style={{
-                  flex: 1,
-                  border: 0,
-                  cursor: 'pointer',
-                  background: 'transparent',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: 6,
-                }}
-              >
-                <span
-                  style={{
-                    width: '100%',
-                    height: 46,
-                    borderRadius: 14,
-                    background: p.c,
-                    boxShadow: on
-                      ? `0 0 0 3px ${T.bg}, 0 0 0 5px ${p.c}`
-                      : '0 2px 0 rgba(20,24,26,.1)',
-                    transition: 'box-shadow .15s ease',
-                  }}
-                />
-                <span
-                  style={{
-                    fontFamily: T.body,
-                    fontWeight: 700,
-                    fontSize: 12,
-                    color: on ? T.ink : T.muted,
-                  }}
-                >
-                  {p.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <AccentPicker
+          palette={palette}
+          value={accentVal}
+          onChange={pickAccent}
+          labelledBy="settings-accent"
+        />
       ) : (
         <div
           style={{
@@ -196,8 +95,9 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
         </div>
       )}
 
-      <Label>Animation speed</Label>
+      <Label id="settings-speed">Animation speed</Label>
       <Segmented
+        labelledBy="settings-speed"
         value={settings.speed}
         onChange={(v) => set({ speed: v })}
         options={[
@@ -206,6 +106,8 @@ export function SettingsScreen({ settings, onChange, onBack }: SettingsScreenPro
           { value: 'snappy', label: 'Snappy' },
         ]}
       />
+
+      <RememberedPlayers />
 
       <Card
         style={{
