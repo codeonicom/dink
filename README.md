@@ -24,7 +24,7 @@ Live at [dink.codeoni.com](https://dink.codeoni.com). The story behind it is at 
 | `Source/src/Utils/scoringEngine.ts` | The rules of scoring, as a pure function with tests beside it |
 | `Source/src/Components/Dink/` | Every screen, the scoreboard, the court styles and the theme |
 | `Source/src/ServiceWorker/` | The service worker that lets Dink open offline, built to `/sw.js` by `Source/vite.serviceWorker.ts` |
-| `Source/public/` | Files served as they are: icons, web manifest, share image |
+| `Source/public/` | Files served as they are: icons, web manifest, share image, and `robots.txt` and `sitemap.xml` for search engines |
 | `Source/art/` | The sources of the icons and the share image |
 | `Source/legacy/index.html` | The original single-file version, kept for reference |
 | `docs/architecture.md` | How the code is organised, and the decisions behind it |
