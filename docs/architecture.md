@@ -66,7 +66,7 @@ src/
     register.ts                 - starts the worker in production builds
     messages.ts                 - the type of the message the app sends the worker
   Types/Game.ts                 - match model, record, roster, skin and accent types
-public/                         - icons, web manifest and share image, served as they are
+public/                         - icons, web manifest, share image, robots.txt and sitemap.xml, served as they are
 art/                            - sources of the icons and the share image
 vite.serviceWorker.ts           - build step that writes the file list into sw.js
 legacy/index.html               - the original single-file app, kept for reference
